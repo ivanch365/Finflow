@@ -22,12 +22,12 @@ This project is of great interest to me because I believe that it is important t
 
 ## User Stories
 
-- As a user, I want to be able to add a new transaction to my financial records and specify the date, amount, type (deposit or payment), recipient/sender, and a description. 
+- As a user, I want to be able to add a new transaction to my financial records and specify the date, amount, type (deposit or payment), recipient/sender, description, and spending category.
 - As a user, I want to be able to add an arbitrary number of new transactions.
+- As a user, I want to be able to view a list of transactions, edit or remove any particular transaction.
 - As a user, I want to be able to add an expense category to the list of expense categories.
 - As a user, I want to be able to view a list of all transactions within a specified timeframe. 
 - As a user, I want to be able to categorize a transaction and assign it to a category like *"food"*, *"rent"*, *"entertainment"*.
 - As a user, I want to be able to to view my current balance.
 - As a user, I want to be able to generate and view a pie chart that showcases a proportion of my spending in each of the categories.
 - As a user, I want to be able to view a graphs that shows my balance over time.
-- As a user, I want to be able to remove or edit an existing transaction from financial records.
