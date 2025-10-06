@@ -25,7 +25,7 @@ public class Account {
 
     public double balance() {
         double total = 0;
-        for (Transaction t : transaction) {
+        for (Transaction t : transactions) {
             total = total + t.getAmount();
         }
         return total;
