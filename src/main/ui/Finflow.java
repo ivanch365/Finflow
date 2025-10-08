@@ -2,6 +2,8 @@ package ui;
 
 import model.Account;
 import model.Transaction;
+import model.Payee;
+import model.Category;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import java.util.ArrayList;
