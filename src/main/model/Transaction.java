@@ -46,4 +46,11 @@ public class Transaction {
         return date.getYear();
     }
 
+    @Override
+    public String toString() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        return String.format("%s | $%.2f | %s | %s | %s",
+        date.format(formatter), amount, payee, category, comment);
+    }
+
 }
