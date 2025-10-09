@@ -45,5 +45,5 @@ public class Categories {
     public ArrayList<Category> getAll() {
         return categories;
     }
-    
+
 }
