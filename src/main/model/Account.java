@@ -15,8 +15,15 @@ public class Account {
         return name;
     }
 
-    public void addTransaction(Transaction transaction) {
-        transactions.add(transaction);
+    public boolean addTransaction(Transaction transaction) {
+        double newBalance = this.balance() + transaction.getAmount();
+
+        if (newBalance >= 0.0) {
+            transactions.add(transaction);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public void deleteTransaction(Transaction transaction) {
