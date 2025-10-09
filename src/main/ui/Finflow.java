@@ -1,13 +1,8 @@
 package ui;
 
-import model.Account;
-import model.Transaction;
-import model.Payee;
-import model.Category;
-import model.Categories;
-import model.Accounts;
-import model.Payees;
-import java.time.format.DateTimeFormatter;
+import model.*;
+
+import java.time.LocalDate;
 import java.util.Scanner;
 import java.util.ArrayList;
 
@@ -83,6 +78,302 @@ public class Finflow {
         System.out.println("h       - Show help menu");
         System.out.println("q       - Quit program");
 
+    }
+
+    private static void addExpense() {
+        if (!checkAccountSelected()) return;
+
+        System.out.print("Enter expense amount: ");
+        String input = scanner.nextLine().trim();
+        double amount = 0;
+
+        try {
+            amount = Double.parseDouble(input);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid amount. Transaction cancelled.");
+            return;
+        }
+
+        if(amount > 0) {
+            amount = -amount;
+        }
+
+        addTransaction(amount);
+    }
+
+    private static void addDeposit() {
+        if (!checkAccountSelected()) {
+            return;
+        }
+
+        System.out.println("Enter deposit amount: ");
+        String input = scanner.nextLine().trim();
+        double amount = 0;
+
+        try {
+            amount = Double.parseDouble(input);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid amount. Transaction cancelled.");
+            return;
+        }
+
+        if (amount < 0) {
+            amount = -amount;
+        }
+
+        addTransaction(amount);
+    }
+
+    private static void addTransaction(double amount) {
+        System.out.println("Enter date in the format (yyyy-mm-dd) or press Enter for today: ");
+        String dateStr = scanner.nextLine().trim();
+
+        LocalDate date;
+        if (dateStr.isEmpty()) {
+            date = LocalDate.now();
+        } else {
+            try {
+                int year = Integer.parseInt(dateStr.substring(0,4));
+                int month = Integer.parseInt(dateStr.substring(5,7));
+                int day = Integer.parseInt(dateStr.substring(8,10));
+                date = LocalDate.of(year, month, day);
+            } catch (Exception e) {
+                System.out.println("Invalid date format. Using today's date.");
+                date = LocalDate.now();
+            }
+        }
+
+        System.out.println("Enter payee name: ");
+        String payeeName = scanner.nextLine().trim();
+        Payee payee = findPayee(payeeName);
+        if(payee == null) {
+            payee = new Payee(payeeName);
+            payees.add(payee);
+            System.out.println("New payee '" + payeeName + "' added.");
+        }
+
+        System.out.println("Enter category name: ");
+        String categoryName = scanner.nextLine().trim();
+        Category category = findCategory(categoryName);
+        if (category == null) {
+            category = new Category(categoryName);
+            categories.add(category);
+            System.out.println("New category '" + categoryName + "' added.");
+        }
+
+        System.out.print("Enter comment (optional): ");
+        String comment = scanner.nextLine().trim();
+
+        Transaction transaction = new Transaction(date, amount, payee, category, comment);
+        currentAccount.addTransaction(transaction);
+        System.out.println("Transaction added successfully.");
+    }
+
+    private static void addAccount() {
+        System.out.print("Enter account name: ");
+        String name = scanner.nextLine().trim();
+
+        if(findAccount(name) != null) {
+            System.out.println("Account '" + name + "' already exists.");
+        } else {
+            accounts.add(new Account(name));
+            System.out.println("Account '" + name + "' added.");
+        }
+    }
+
+    private static void selectAccount() {
+        listAccounts();
+        if(accounts.isEmpty()) {
+            return;
+        }
+
+        System.out.println("Enter account name to select: ");
+        String name = scanner.nextLine().trim();
+        Account account = findAccount(name);
+
+        if(account != null) {
+            currentAccount = account;
+            System.out.println("Selected account: " + name);
+        } else {
+            System.out.println("Account not found.");
+        }
+    }
+
+    private static void listAccounts() {
+        if(accounts.isEmpty()) {
+            System.out.println("No accounts found.");
+        } else {
+            System.out.println("\nAccounts:");
+            for (int i = 0; i < accounts.size(); i++) {
+                Account acc = accounts.get(i);
+                System.out.printf("%d. %s (Balance: $%.2f)\n", i + 1, acc.getName(), acc.balance());
+            }
+        }
+    }
+
+    private static void addPayee() {
+        System.out.println("Enter payee name: ");
+        String name = scanner.nextLine().trim();
+
+        if (findPayee(name) != null) {
+            System.out.println("Payee '" + name + "' already exists.");
+        } else {
+            payees.add(new Payee(name));
+            System.out.println("Payee '" + name + "' added.");
+        }
+    }
+
+    private static void listPayees() {
+        if (payees.isEmpty()) {
+            System.out.println("No payees found.");
+        } else {
+            System.out.println("\nPayees:");
+            for (int i = 0; i < payees.size(); i++) {
+                System.out.println((i+1) + "." + payees.get(i));
+            }
+        }
+    }
+
+    private static void addCategory() {
+        System.out.println("Enter category name: ");
+        String name = scanner.nextLine().trim();
+
+        if (findCategory(name) != null) {
+            System.out.println("Category '" + name + "' already exists.");
+        } else {
+            categories.add(new Category(name));
+            System.out.println("Category '" + name + "' added.");
+        }
+    }
+
+    private static void listCategories() {
+        if (categories.isEmpty()) {
+            System.out.println("No categories found.");
+        } else {
+            System.out.println("\nCategories:");
+            for (int i = 0; i < categories.size(); i++) {
+                System.out.println((i+1) + ". " + categories.get(i));
+            }
+        }
+    }
+
+    private static void listTransactions() {
+        if (!checkAccountSelected()) {
+            return;
+        }
+        
+        if(currentAccount.getTransactions().isEmpty()) {
+            System.out.println("No transactions found.");
+        } else {
+            System.out.println("\nTransactions for " + currentAccount.getName() + ":");
+            for (int i = 0; i < currentAccount.getTransactions().size(); i++) {
+                System.out.println((i+1) + "." + currentAccount.getTransactions().get(i));
+            }
+            System.out.printf("Current Balance: $%.2f\n", currentAccount.balance());
+        }
+    }
+
+    private static void showBalance() {
+        if (!checkAccountSelected()) {
+            return;
+        }
+        System.out.printf("Current Balance: $%.2f\n", currentAccount.balance());
+    }
+
+    private static void showMonthlyReport() {
+        if (!checkAccountSelected()) {
+            return;
+        }
+
+        ReportByMonth report = new ReportByMonth();
+        report.generateReport(currentAccount);
+
+        if (report.getMonthSpends().isEmpty()) {
+            System.out.println("No monthly data available.");
+        } else {
+            System.out.println("\n=== Monthly Spending Report ===");
+            for (MonthSpend ms : report.getMonthSpends()) {
+                System.out.println(ms);
+            }
+        }
+    }
+
+    private static void showCategoryReport() {
+        if (!checkAccountSelected()) {
+            return;
+        }
+
+        System.out.println("Enter month (1-12): ");
+        String monthInput = scanner.nextLine().trim();
+        int month = 0;
+
+        try {
+            month = Integer.parseInt(monthInput);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid month.");
+            return;
+        }
+        
+        System.out.println("Enter year (example: 2025): ");
+        String yearInput = scanner.nextLine().trim();
+        int year = 0;
+
+        try {
+            year = Integer.parseInt(yearInput);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid year.");
+            return;
+        }
+
+        ReportByCategory report = new ReportByCategory();
+        report.generateReport(currentAccount, month, year);
+
+        if (report.getCategorySpends().isEmpty()) {
+            System.out.println("No category data available for the specified month.");
+        } else {
+            String[] monthNames = {"", "January", "February", "March", "April", "May", "June", "July", "August",
+                                    "September", "October", "November", "December"};
+            System.out.println("\n=== Category Spending Report for " + monthNames[month] + " " + year + " ===");
+            for (CategorySpend cs : report.getCategorySpends()) {
+                System.out.println(cs);
+            }
+                                
+        }
+    }
+
+    private static boolean checkAccountSelected() {
+        if (currentAccount == null) {
+            System.out.println("Please select an account first (a/s).");
+            return false;
+        }
+        return true;
+    }
+
+    private static Account findAccount(String name) {
+        for (Account a : accounts) {
+            if (a.getName().equalsIgnoreCase(name)) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    private static Payee findPayee(String name) {
+        for (Payee p : payees) {
+            if (p.getName().equalsIgnoreCase(name)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    private static Category findCategory(String name) {
+        for (Category c : categories) {
+            if (c.getName().equalsIgnoreCase(name)) {
+                return c;
+            }
+        }
+        return null;
     }
 
     

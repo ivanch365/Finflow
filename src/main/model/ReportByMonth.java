@@ -13,8 +13,6 @@ public class ReportByMonth {
         monthSpends.clear();
 
         for (Transaction t : account.getTransactions()) {
-            String key = t.getYear() + "-" + t.getMonth();
-
             MonthSpend existing = null;
             for (MonthSpend ms : monthSpends) {
                 if (ms.getMonth() == t.getMonth() && ms.getYear() == t.getYear()) {

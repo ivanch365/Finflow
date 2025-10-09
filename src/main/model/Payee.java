@@ -22,8 +22,12 @@ public class Payee {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
         Payee payee = (Payee) obj;
         return name.equals(payee.name);
     }
