@@ -24,6 +24,10 @@ public class AccountTest {
     private Transaction t3;
     private Transaction initialDeposit;
 
+    private Account sameNameAccount;
+    private Account differentNameAccount;
+    private Account sameNameDifferentCase;
+
     @BeforeEach
     void runBefore() {
         testAccount = new Account(ACCOUNT_NAME);
@@ -40,6 +44,10 @@ public class AccountTest {
         t1 = new Transaction(testDate, -25.0, storePayee, foodCategory, "Groceries");
         t2 = new Transaction(testDate, -30.0, storePayee, gasCategory, "Fuel");
         t3 = new Transaction(testDate, 100.0, employerPayee, incomeCategory, "Wage");
+
+        sameNameAccount = new Account(ACCOUNT_NAME);
+        differentNameAccount = new Account("Savings");
+        sameNameDifferentCase = new Account("checking");
 
     }
 
@@ -145,6 +153,41 @@ public class AccountTest {
 
         assertEquals(50.0, testAccount.balance());
 
+    }
+
+    @Test
+    void testToString() {
+        assertEquals(ACCOUNT_NAME, testAccount.toString());
+    }
+
+    @Test
+    void testEquals_SameReference() {
+        assertTrue(testAccount.equals(testAccount));
+    }
+
+    @Test
+    void testEquals_SameNameSameCase() {
+        assertTrue(testAccount.equals(sameNameAccount));
+    }
+
+    @Test
+    void testEquals_NullObj() {
+        assertFalse(testAccount.equals(null));
+    }
+
+    @Test
+    void testEquals_DifferentClass() {
+        assertFalse(testAccount.equals("Not an Account"));
+    }
+
+    @Test
+    void testEquals_DifferentName() {
+        assertFalse(testAccount.equals(differentNameAccount));
+    }
+
+    @Test
+    void testEquals_SameNameDifferentCase_CaseSens() {
+        assertFalse(testAccount.equals(sameNameDifferentCase));
     }
 }
 

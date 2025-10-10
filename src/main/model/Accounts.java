@@ -10,14 +10,14 @@ public class Accounts {
         this.accounts = new ArrayList<>();
     }
 
-    // REQUIRES: name is not null
+    // REQUIRES: name is not null and is non-empty
     // MODIFIES: this (accounts list)
-    // EFFECTS: creates a new account with the given name and adds it to the list only if account 
-    //          with the same name does not already exist
+    // EFFECTS: if account with the given name (regardless of lowercase or any other case) does not 
+    //          already exist, a new account object with given name is created and added to the account list.
+    //          otherwise, if duplicate is found, accounts list remains the same.
     public void addAccount(String name) {
-        Account newAccount = new Account(name);
-        if (!accounts.contains(newAccount)) {
-            accounts.add(newAccount);
+        if (findByName(name) == null) {
+            this.accounts.add(new Account(name));
         }
     }
 

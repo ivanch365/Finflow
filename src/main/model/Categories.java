@@ -10,14 +10,13 @@ public class Categories {
         this.categories = new ArrayList<>();
     }
 
-    // REQUIRES: name is not null
+    // REQUIRES: name is not null and non-empty string
     // MODIFIES: this (categories list)
-    // EFFECTS: creates new category and adds it to the list 
-    //          if a category with the same name does not already exist
+    // EFFECTS: if category with given anme does not already exist, a new category
+    //          is created and added to the list. otherwise, the list remains the same.
     public void addCategory(String name) {
-        Category newCategory = new Category(name);
-        if (!categories.contains(newCategory)) {
-            categories.add(newCategory);
+        if (findByName(name) == null) {
+            this.categories.add(new Category(name));
         }
     }
 
@@ -44,10 +43,10 @@ public class Categories {
     }
 
     // REQUIRES: name is not null
-    // EFFECTS: searches the list and returns the first category whose name matches the given name,
+    // EFFECTS: searches the list and returns the first category object whose name matches the given name,
     //          does not take into account lowercase/uppercase cases. Returns null if no match is found.
     public Category findByName(String name) {
-        for (Category c : categories) {
+        for (Category c : this.categories) {
             if (c.getName().equalsIgnoreCase(name)) {
                 return c;
 

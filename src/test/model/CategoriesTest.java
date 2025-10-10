@@ -73,7 +73,7 @@ public class CategoriesTest {
         testCategories.addCategory(FOOD);
         testCategories.addCategory("NonExistent");
 
-        assertEquals(1, testCategories.size());
+        assertEquals(2, testCategories.size());
     }
 
     @Test
@@ -83,7 +83,7 @@ public class CategoriesTest {
 
         Category found = testCategories.findByName(INCOME);
         assertNotNull(found);
-        assertEquals(TRANSPORT, found.getName());
+        assertEquals(INCOME, found.getName());
     }
 
     @Test
