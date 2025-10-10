@@ -41,8 +41,8 @@ public class ReportByCategoryTest {
         testAccount.addTransaction(new Transaction(dateInMonth, -75.00, payee, transport, "Gas 1"));
         testAccount.addTransaction(new Transaction(dateInMonth, -25.00, payee, food, "Groceries 2"));
 
-        testAccount.addTransaction(new Transaction(dateInMonth, -100.00, payee, food, "Old Food"));
-        testAccount.addTransaction(new Transaction(dateInMonth, -50.00, payee, transport, "Old Gas"));
+        testAccount.addTransaction(new Transaction(dateOutOfMonth, -100.00, payee, food, "Old Food"));
+        testAccount.addTransaction(new Transaction(dateOutOfMonth, -50.00, payee, transport, "Old Gas"));
 
     }
 

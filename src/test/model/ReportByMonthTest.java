@@ -78,10 +78,10 @@ public class ReportByMonthTest {
         assertEquals(925.00, jan2025.getTotal());
 
         assertNotNull(feb2025);
-        assertEquals(-80.00, jan2025.getTotal());
+        assertEquals(-80.00, feb2025.getTotal());
 
         assertNotNull(jan2024);
-        assertEquals(-10.00, jan2025.getTotal());
+        assertEquals(-10.00, jan2024.getTotal());
         
 
     }
