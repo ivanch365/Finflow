@@ -119,7 +119,11 @@ public class AccountTest {
         List<Transaction> transactions = testAccount.getTransactions();
 
         assertEquals(3, transactions.size());
-        assertTrue(transactions.contains(initialDeposit) && transactions.contains(t1) && transactions.contains(t2));
+
+        assertTrue(transactions.contains(initialDeposit));
+        assertTrue(transactions.contains(t1));
+        assertTrue(transactions.contains(t2));
+
     }
 
     @Test

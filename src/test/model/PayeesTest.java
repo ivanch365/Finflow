@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 public class PayeesTest {
     
     private Payees testPayees;
@@ -23,6 +25,20 @@ public class PayeesTest {
     @Test
     void testConstructor() {
         assertEquals(0, testPayees.size());
+    }
+
+    @Test
+    void testGetAll() {
+        testPayees.addPayee(WALMART);
+        testPayees.addPayee(TARGET);
+
+        ArrayList<Payee> allPayees = testPayees.getAll();
+
+        assertNotNull(allPayees);
+        assertEquals(2, allPayees.size());
+
+        assertEquals(WALMART, allPayees.get(0).getName());
+        assertEquals(TARGET, allPayees.get(1).getName());
     }
 
     @Test

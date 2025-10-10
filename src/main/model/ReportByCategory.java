@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class ReportByCategory {
     private ArrayList<CategorySpend> categorySpends;
 
-    // EFFECTS: constructs an empty report 
+    // EFFECTS: constructs an empty report
     public ReportByCategory() {
         this.categorySpends = new ArrayList<>();
     }
@@ -13,27 +13,31 @@ public class ReportByCategory {
     // REQUIRES: account is not null, 1 <= month <= 12, year is positive
     // MODIFIES: this (categoryspends list)
     // EFFECTS: clears report and iterates through account's transactions.
-    //          for all transactions matching specified month and year, aggregates amounts by category
-    //          uses CategorySpend.addToTotal to update existing entries
+    // for all transactions matching specified month and year, aggregates amounts by
+    // category
+    // uses CategorySpend.addToTotal to update existing entries
     public void generateReport(Account account, int month, int year) {
         categorySpends.clear();
 
         for (Transaction t : account.getTransactions()) {
-            if (t.getMonth() == month && t.getYear() == year) {
-                Category cat = t.getCategory();
+            if (t.getMonth() == month) {
+                if (t.getYear() == year) {
+                    Category cat = t.getCategory();
 
-                CategorySpend existing = null;
-                for (CategorySpend cs : categorySpends) {
-                    if (cs.getCategory().equals(cat)) {
-                        existing = cs;
-                        break;
+                    CategorySpend existing = null;
+                    for (CategorySpend cs : categorySpends) {
+                        if (cs.getCategory().equals(cat)) {
+                            existing = cs;
+                            break;
+                        }
                     }
-                }
 
-                if (existing != null) {
-                    existing.addToTotal(t.getAmount());
+                    if (existing != null) {
+                        existing.addToTotal(t.getAmount());
+                    } else {
+                        categorySpends.add(new CategorySpend(cat, t.getAmount()));
+                    }
                 } else {
-                    categorySpends.add(new CategorySpend(cat, t.getAmount()));
                 }
             }
         }
@@ -43,7 +47,5 @@ public class ReportByCategory {
     public ArrayList<CategorySpend> getCategorySpends() {
         return categorySpends;
     }
-    
-
 
 }

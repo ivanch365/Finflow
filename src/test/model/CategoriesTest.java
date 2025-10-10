@@ -35,6 +35,20 @@ public class CategoriesTest {
     }
 
     @Test
+    void testAt_IndexOutOfBounds() {
+        testCategories.addCategory(FOOD);
+
+        assertNull(testCategories.at(-1));
+
+        assertNull(testCategories.at(1));
+
+        assertNull(testCategories.at(99));
+
+        Categories emptyCategories = new Categories();
+        assertNull(emptyCategories.at(0));
+    }
+
+    @Test
     void testAddMultipleCategories() {
         testCategories.addCategory(FOOD);
         testCategories.addCategory(TRANSPORT);

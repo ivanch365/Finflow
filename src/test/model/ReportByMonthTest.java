@@ -59,6 +59,17 @@ public class ReportByMonthTest {
     }
 
     @Test
+    void testFindMonthSpend_NotFound() {
+        testReport.generateReport(testAccount);
+        List<MonthSpend> report = testReport.getMonthSpends();
+
+        assertNull(findMonthSpend(report, 3, 2025));
+
+        List<MonthSpend> emptyReport = new ArrayList<>();
+        assertNull(findMonthSpend(emptyReport, 1, 2025));
+    }
+
+    @Test
     void testGenerateReport_CorrectNumberOfMonths() {
         testReport.generateReport(testAccount);
         assertEquals(3, testReport.getMonthSpends().size());
