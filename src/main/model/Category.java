@@ -3,24 +3,31 @@ package model;
 public class Category {
     private String name;
 
+    // EFFECTS: constructs a category with the given name
     public Category(String name) {
         this.name = name;
     }
 
+    // EFFECTS: returns the name of this category
     public String getName() {
         return name;
     }
 
+    // MODIFIES: this (name)
+    // EFFECTS: sets name of this category to the new name
     public void setName(String name) {
         this.name = name;
     }
 
     @Override
+    // EFFECTS: Returns category's name, giving string representation
     public String toString() {
         return name;
     }
 
     @Override
+    // EFFECTS: returns true if this category is logically equal to the given object, and false otherwise.
+    //          Two categories are equal if they are of same class and have same name
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;

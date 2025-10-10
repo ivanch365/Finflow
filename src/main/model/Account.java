@@ -6,15 +6,22 @@ public class Account {
     private String name;
     private ArrayList<Transaction> transactions;
     
+    // EFFECTS: Constructs and account with a given name and initializes an empty list of transactions
     public Account(String name) {
         this.name = name;
         this.transactions = new ArrayList<>();
     }
 
+    // EFFECTS: Return the name of this account
     public String getName() {
         return name;
     }
 
+    // REQUIRES: transaction is not null
+    // MODIFIES: this (transaction list)
+    // EFFECTS: if the transaction amount (added to the current balance) does not result in a negative balance,
+    //          the transaction is added to the list, and returns true. Otherwise, the transaction is rejected,
+    //          and returns false.
     public boolean addTransaction(Transaction transaction) {
         double newBalance = this.balance() + transaction.getAmount();
 
@@ -26,10 +33,15 @@ public class Account {
         }
     }
 
+    // REQUIRES: transaction is not null
+    // MODIFIES: this (transactions list)
+    // EFFECTS: Removes the first instance of the specified transaction from the list, it it exists.
+    //          Removes using the transaction class's equals() method.
     public void deleteTransaction(Transaction transaction) {
         transactions.remove(transaction);
     }
 
+    // EFFECTS: calculates and returns the total sum of the amounts of all transactions in this account
     public double balance() {
         double total = 0;
         for (Transaction t : transactions) {
@@ -38,16 +50,20 @@ public class Account {
         return total;
     }
 
+    //EFFECTS: returns the list of all transactions in this account
     public ArrayList<Transaction> getTransactions() {
         return transactions;
     }
 
     @Override
+    // EFFECTS: returns account's name, giving a string representation of the object. Used for printing account directly.
     public String toString() {
         return name;
     }
 
     @Override
+    // EFFECTS: returns true if this account is logically equal to the given object, and false otherwise.
+    //          Accounts are equal if they are of the same class and have the same name.
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;

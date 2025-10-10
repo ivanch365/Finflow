@@ -49,6 +49,8 @@ public class Finflow {
         scanner.close();
     }
 
+    // EFFECTS: displays current account status (name and balance) or a prompt to select one,
+    //          followed by prompt for next command
     private static void displayMenu() {
         System.out.println("----------------------");
         if (currentAccount != null) {
@@ -60,6 +62,7 @@ public class Finflow {
         System.out.println("Enter command (h for help): ");
     }
 
+    // EFFECTS: prints list of all available command codes and their descriptions to console
     private static void showHelp() {
         System.out.println("\n=== Available Commands ===");
         System.out.println("e       - Add expense");
@@ -80,6 +83,10 @@ public class Finflow {
 
     }
 
+    // REQUIRES: account must be selected (currentAccount != null)
+    // MODIFIES: currentAccount (through call of addTransaction)
+    // EFFECTS: prompts user for expense amount, confirms it, ensuring it is negative, and calls addTransaction.
+    //          prints error message if amount is invalid or no account is selected
     private static void addExpense() {
         if (!checkAccountSelected()) return;
 
@@ -101,6 +108,10 @@ public class Finflow {
         addTransaction(amount);
     }
 
+    // REQUIRES: account must be selected (currentAccount != null)
+    // MODIFIES: currentAccount (through call of addTransaction)
+    // EFFECTS: rompts user for deposit amount, confirms it, ensuring it is negative, and calls addTransaction.
+    //          prints error message if amount is invalid or no account is selected
     private static void addDeposit() {
         if (!checkAccountSelected()) {
             return;
@@ -124,24 +135,13 @@ public class Finflow {
         addTransaction(amount);
     }
 
+    // REQUIRES: account must be selected (currentAccount != null)
+    // MODIFIES: currentAccount (transactions list), payees list, categories list
+    // EFFECTS: helps user with entering transaction details (date, payee, category, comment)
+    //          creates new payee/category objects and adds them to the static lists if they don't exist
+    //          tries to add final transaction to the current account, printing either success or failure
     private static void addTransaction(double amount) {
-        System.out.println("Enter date in the format (yyyy-mm-dd) or press Enter for today: ");
-        String dateStr = scanner.nextLine().trim();
-
-        LocalDate date;
-        if (dateStr.isEmpty()) {
-            date = LocalDate.now();
-        } else {
-            try {
-                int year = Integer.parseInt(dateStr.substring(0,4));
-                int month = Integer.parseInt(dateStr.substring(5,7));
-                int day = Integer.parseInt(dateStr.substring(8,10));
-                date = LocalDate.of(year, month, day);
-            } catch (Exception e) {
-                System.out.println("Invalid date format. Using today's date.");
-                date = LocalDate.now();
-            }
-        }
+        LocalDate date = getDateInput();
 
         System.out.println("Enter payee name: ");
         String payeeName = scanner.nextLine().trim();
@@ -165,10 +165,34 @@ public class Finflow {
         String comment = scanner.nextLine().trim();
 
         Transaction transaction = new Transaction(date, amount, payee, category, comment);
-        currentAccount.addTransaction(transaction);
-        System.out.println("Transaction added successfully.");
+        if (currentAccount.addTransaction(transaction)) {
+            System.out.println("Transaction added successfully.");
+        } else {
+            System.out.println("Transaction declined. Reason: Insufficient funds to cover the withdrawal.");
+        }
     }
 
+    // EFFECTS: prompts user for date (yyyy-mm-dd) or assings today's date if input is invalid or empty
+    //          returns validated or default LocalDate object
+    private static LocalDate getDateInput() {
+        System.out.println("Enter date in the format (yyyy-mm-dd) or press Enter for today: ");
+        String dateStr = scanner.nextLine().trim();
+
+        if (dateStr.isEmpty()) {
+            return LocalDate.now();
+        }
+
+        try {
+            return LocalDate.parse(dateStr);
+        } catch (Exception e) {
+            System.out.println("Invalid date format. Proceeding with today's date.");
+            return LocalDate.now();
+        }
+    }
+
+    // MODIFIES: accounts list
+    // EFFECTS: prompts for account name. If name is new,
+    //          a new account is created and added to the list, and a success message is printed
     private static void addAccount() {
         System.out.print("Enter account name: ");
         String name = scanner.nextLine().trim();
@@ -181,6 +205,9 @@ public class Finflow {
         }
     }
 
+    // MODIFIES: currentAccount
+    // EFFECTS: lists all existing accounts. Prompts user to enter a name and sets currentaccount 
+    //          to the matching account object if found. prints error if account is not found.
     private static void selectAccount() {
         listAccounts();
         if(accounts.isEmpty()) {
@@ -199,6 +226,7 @@ public class Finflow {
         }
     }
 
+    // EFFECTS: prints list of all accounts with current balance, or message is the list is empty
     private static void listAccounts() {
         if(accounts.isEmpty()) {
             System.out.println("No accounts found.");
@@ -211,6 +239,8 @@ public class Finflow {
         }
     }
 
+    // MODIFIES: payees list
+    // EFFECTS: prompts for payee name. if name is new, a new payee is created and added to the list.
     private static void addPayee() {
         System.out.println("Enter payee name: ");
         String name = scanner.nextLine().trim();
@@ -223,6 +253,7 @@ public class Finflow {
         }
     }
 
+    // EFFECTS: prints list of all payees, or message is the list is empty
     private static void listPayees() {
         if (payees.isEmpty()) {
             System.out.println("No payees found.");
@@ -234,6 +265,8 @@ public class Finflow {
         }
     }
 
+    // MODIFIES: categories list
+    // EFFECTS: prompts for category name. if name is new, a new category is created and added to the list
     private static void addCategory() {
         System.out.println("Enter category name: ");
         String name = scanner.nextLine().trim();
@@ -246,6 +279,7 @@ public class Finflow {
         }
     }
 
+    // EFFECTS: prints a list of all categories, or message if the list is empty
     private static void listCategories() {
         if (categories.isEmpty()) {
             System.out.println("No categories found.");
@@ -257,6 +291,9 @@ public class Finflow {
         }
     }
 
+    // REQUIRES: account must be selected (currentAccount != null)
+    // EFFECTS: prints list of all transactions in the current account with the balance
+    //          prints error message if no account is selected or if account does not have transactions
     private static void listTransactions() {
         if (!checkAccountSelected()) {
             return;
@@ -267,12 +304,14 @@ public class Finflow {
         } else {
             System.out.println("\nTransactions for " + currentAccount.getName() + ":");
             for (int i = 0; i < currentAccount.getTransactions().size(); i++) {
-                System.out.println((i+1) + "." + currentAccount.getTransactions().get(i));
+                System.out.printf((i+1) + "." + currentAccount.getTransactions().get(i));
             }
             System.out.printf("Current Balance: $%.2f\n", currentAccount.balance());
         }
     }
 
+    // REQUIRES: account must be selected (currentAccount != null)
+    // EFFECTS: prints current balance of selected account, or error message if no account is selected.
     private static void showBalance() {
         if (!checkAccountSelected()) {
             return;
@@ -280,6 +319,8 @@ public class Finflow {
         System.out.printf("Current Balance: $%.2f\n", currentAccount.balance());
     }
 
+    // REQUIRES: account must be selected (currentAccount != null)
+    // EFFECTS: generates and prints summary report of spending grouped by month/year for current account
     private static void showMonthlyReport() {
         if (!checkAccountSelected()) {
             return;
@@ -298,6 +339,9 @@ public class Finflow {
         }
     }
 
+    // REQUIRES: account must be selected (currentAccount != null)
+    // EFFECTS: primpts user for month and year, generates report of spending grouped by category
+    //          for specific month/year and prints results. Accounts for invalid input.
     private static void showCategoryReport() {
         if (!checkAccountSelected()) {
             return;
@@ -341,6 +385,7 @@ public class Finflow {
         }
     }
 
+    // EFFECTS: returns true if currentaccount is not null, otherwise prints error message and returns false
     private static boolean checkAccountSelected() {
         if (currentAccount == null) {
             System.out.println("Please select an account first (a/s).");
@@ -349,6 +394,7 @@ public class Finflow {
         return true;
     }
 
+    // EFFECTS: searches accounts list (does not take into account lowercase/uppercase cases) and returns the matching account object or null if not found
     private static Account findAccount(String name) {
         for (Account a : accounts) {
             if (a.getName().equalsIgnoreCase(name)) {
@@ -358,6 +404,7 @@ public class Finflow {
         return null;
     }
 
+    // EFFECTS: searches payees list (does not take into account lowercase/uppercase cases) and returns the matching payee object or null if not found
     private static Payee findPayee(String name) {
         for (Payee p : payees) {
             if (p.getName().equalsIgnoreCase(name)) {
@@ -367,6 +414,7 @@ public class Finflow {
         return null;
     }
 
+    // EFFECTS: searches categories list (does not take into account lowercase/uppercase cases) and returns the matching category object or null if not found
     private static Category findCategory(String name) {
         for (Category c : categories) {
             if (c.getName().equalsIgnoreCase(name)) {
