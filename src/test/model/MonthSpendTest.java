@@ -54,5 +54,6 @@ public class MonthSpendTest {
         MonthSpend ms = new MonthSpend(5, 1991, 1300.20);
         String expected = "May 1991: $1300.20";
         assertEquals(expected, ms.toString());
+        
     }
 }
