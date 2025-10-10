@@ -52,7 +52,7 @@ public class PayeeTest {
 
     @Test
     void testEqualsSameName() {
-        Payee payee2 = new Payee("Different Store");
+        Payee payee2 = new Payee("Walmart");
         assertTrue(testPayee.equals(payee2));
     }
 

@@ -70,7 +70,7 @@ public class TransactionTest {
     @Test
     void testPositiveAmount() {
         Transaction transaction = new Transaction(LocalDate.now(), 2000.0, payee1, category1, "Salary");
-        assertEquals(20000.0, transaction.getAmount());
+        assertEquals(2000.0, transaction.getAmount());
 
     }
 

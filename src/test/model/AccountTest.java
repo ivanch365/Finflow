@@ -22,6 +22,7 @@ public class AccountTest {
     private Transaction t1;
     private Transaction t2;
     private Transaction t3;
+    private Transaction initialDeposit;
 
     @BeforeEach
     void runBefore() {
@@ -33,6 +34,8 @@ public class AccountTest {
         Category gasCategory = new Category("Gas");
         Category incomeCategory = new Category("Income");
         Payee employerPayee = new Payee("Employer");
+
+        initialDeposit = new Transaction(testDate, 100.0, employerPayee, incomeCategory, "Initial balance");
 
         t1 = new Transaction(testDate, -25.0, storePayee, foodCategory, "Groceries");
         t2 = new Transaction(testDate, -30.0, storePayee, gasCategory, "Fuel");
@@ -54,56 +57,61 @@ public class AccountTest {
 
     @Test
     void testAddTransaction() {
+        testAccount.addTransaction(initialDeposit);
         testAccount.addTransaction(t1);
 
-        assertEquals(1, testAccount.getTransactions().size());
-        assertEquals(-25.0, testAccount.balance());
-        assertEquals(t1, testAccount.getTransactions().get(0));
+        assertEquals(2, testAccount.getTransactions().size());
+        assertEquals(75.0, testAccount.balance());
+        assertEquals(t1, testAccount.getTransactions().get(1));
     }
 
     @Test
     void testAddMultipleTransactions() {
+        testAccount.addTransaction(initialDeposit);
         testAccount.addTransaction(t1);
         testAccount.addTransaction(t2);
         testAccount.addTransaction(t3);
 
-        assertEquals(3, testAccount.getTransactions().size());
+        assertEquals(4, testAccount.getTransactions().size());
 
-        assertEquals(45.0, testAccount.balance());
+        assertEquals(145.0, testAccount.balance());
     }
 
     @Test
     void testDeleteTransaction() {
+        testAccount.addTransaction(initialDeposit);
         testAccount.addTransaction(t1);
         testAccount.addTransaction(t2);
         testAccount.deleteTransaction(t1);
 
-        assertEquals(1, testAccount.getTransactions().size());
-        assertEquals(-30.0, testAccount.balance());
-        assertEquals(t2, testAccount.getTransactions().get(0));
+        assertEquals(2, testAccount.getTransactions().size());
+        assertEquals(70.0, testAccount.balance());
+        assertEquals(t2, testAccount.getTransactions().get(1));
     }
 
     @Test
     void testDeleteNonExistentTransaction() {
+        testAccount.addTransaction(initialDeposit);
         testAccount.addTransaction(t1);
         Transaction nonExistent = new Transaction(testDate, 999.0, new Payee("Unknown"), new Category("Miscellaneous"), "");
 
         testAccount.deleteTransaction(nonExistent);
 
-        assertEquals(1, testAccount.getTransactions().size());
-        assertEquals(-25.0, testAccount.balance());
+        assertEquals(2, testAccount.getTransactions().size());
+        assertEquals(75.0, testAccount.balance());
     
     }
 
     @Test
     void testGetTransactions() {
+        testAccount.addTransaction(initialDeposit);
         testAccount.addTransaction(t1);
         testAccount.addTransaction(t2);
 
         List<Transaction> transactions = testAccount.getTransactions();
 
-        assertEquals(2, transactions.size());
-        assertTrue(transactions.contains(t1) && transactions.contains(t2));
+        assertEquals(3, transactions.size());
+        assertTrue(transactions.contains(initialDeposit) && transactions.contains(t1) && transactions.contains(t2));
     }
 
     @Test
