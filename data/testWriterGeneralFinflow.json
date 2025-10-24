@@ -1,0 +1,35 @@
+{
+    "payees": [{"name": "Groceries"}],
+    "accounts": [
+        {
+            "name": "Chequing",
+            "transactions": [
+                {
+                    "date": "2023-11-01",
+                    "payeeName": "Groceries",
+                    "amount": 100,
+                    "comment": "Initial Deposit",
+                    "categoryName": "Food"
+                },
+                {
+                    "date": "2023-11-20",
+                    "payeeName": "Groceries",
+                    "amount": -55.5,
+                    "comment": "Weekly shopping",
+                    "categoryName": "Food"
+                }
+            ]
+        },
+        {
+            "name": "Credit Card",
+            "transactions": [{
+                "date": "2023-10-01",
+                "payeeName": "Groceries",
+                "amount": 50,
+                "comment": "Credit card payment",
+                "categoryName": "Food"
+            }]
+        }
+    ],
+    "categories": [{"name": "Food"}]
+}

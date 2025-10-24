@@ -1,0 +1,51 @@
+{
+    "payees": [
+        {
+            "name": "Landlord"
+        },
+        {
+            "name": "Starbucks"
+        },
+        {
+            "name": "Work"
+        }
+    ],
+    "categories": [
+        {
+            "name": "Rent"
+        },
+        {
+            "name": "Food"
+        },
+        {
+            "name": "Salary"
+        }
+    ],
+    "accounts": [
+        {
+            "name": "Chequing",
+            "transactions": [
+                {
+                    "date": "2023-10-15",
+                    "amount": -1500.00,
+                    "payeeName": "Landlord",
+                    "categoryName": "Rent",
+                    "comment": "Monthly rent"
+                }
+            ]
+        },
+        {
+            "name": "Savings",
+            "transactions": [
+                {
+                    "date": "2023-10-01",
+                    "amount": 3000.00,
+                    "payeeName": "Work",
+                    "categoryName": "Salary",
+                    "comment": "Paycheck"
+                }
+            ]
+        }
+    ]
+
+}
