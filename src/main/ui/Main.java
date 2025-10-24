@@ -42,8 +42,9 @@ public class Main {
         }
     }
 
-    // EFFECTS: initializes application loop and runs it until user enters 'q' command, displays menu to user,
-    //          reads and processes user command
+    // EFFECTS: initializes application loop and runs it until user enters 'q'
+    // command, displays menu to user,
+    // reads and processes user command
     public void run() {
         boolean running = true;
         while (running) {
@@ -71,6 +72,19 @@ public class Main {
                 return false;
         }
 
+        if (handleSaveLoadCommands(command)) {
+            return true;
+        }
+
+        handleGroupCommands(command);
+
+        return true;
+    }
+
+    // EFFECTS: handles account, payee, category, transaction commands
+    // returns true if known command group was processed, otherwise prints "Uknown
+    // command"
+    private boolean handleGroupCommands(String command) {
         if (command.startsWith("a/")) {
             handleAccountCommands(command);
         } else if (command.startsWith("p/")) {
@@ -80,7 +94,6 @@ public class Main {
         } else if (!handleTransactionAndReportCommands(command)) {
             System.out.println("Unknown command. Type 'h' to view all available commands.");
         }
-
         return true;
     }
 
@@ -146,6 +159,22 @@ public class Main {
         }
     }
 
+    // REQUIRES: command with "s" and "l"
+    // EFFECTS: processes "s" and "l" commands
+    // returns true if command was handled, false otherwise
+    private boolean handleSaveLoadCommands(String command) {
+        switch (command) {
+            case "s":
+                saveFinflow();
+                return true;
+            case "l":
+                loadFinflow();
+                return true;
+            default:
+                return false;
+        }
+    }
+
     // REQUIRES: command with "cat/a", "cat/l"
     // MODIFIES: list of categories
     // EFFECTS: category is created and added to application's account list /
@@ -193,6 +222,8 @@ public class Main {
         System.out.println("t/l     - List all transactions");
         System.out.println("t/d     - Delete transaction");
         System.out.println("b       - Show current balance");
+        System.out.println("s       - Save current state to file");
+        System.out.println("l       - Load state from file");
         System.out.println("h       - Show help menu");
         System.out.println("q       - Quit program");
 
@@ -340,7 +371,8 @@ public class Main {
     // REQUIRES: currentAccount must be initialised
     // MODIFIES: user's input
     // EFFECTS: prompts user until valid integer is received
-    //          returns index of transaction user wishes to delete or 0 if user chooses to cancel deletion
+    // returns index of transaction user wishes to delete or 0 if user chooses to
+    // cancel deletion
     private int getValidTransactionIndex() {
         int indexToDelete = -1;
         int maxIndex = currentAccount.getTransactions().size();
@@ -593,9 +625,10 @@ public class Main {
         displayCategoryReportResults(report, month, year);
     }
 
-    // REQUIRES: report must be a non-null ReportByCategory object, month integer between 1 and 12, year valid integer
+    // REQUIRES: report must be a non-null ReportByCategory object, month integer
+    // between 1 and 12, year valid integer
     // EFFECTS: if report.getCategorySpends() empty, prints "No data"
-    //          otherwise prints report header with necessary info
+    // otherwise prints report header with necessary info
     private static void displayCategoryReportResults(ReportByCategory report, int month, int year) {
 
         if (report.getCategorySpends().isEmpty()) {
@@ -613,8 +646,8 @@ public class Main {
 
     // REQUIRES: prompt is a non-null string
     // EFFECTS: diplay prompt to user
-    //          tries to parse user's input as integer
-    //          returns valid integer if success, -1 otherwise
+    // tries to parse user's input as integer
+    // returns valid integer if success, -1 otherwise
     private static int getValidatedIntInput(String prompt) {
         System.out.println(prompt);
         String input = scanner.nextLine().trim();
@@ -673,7 +706,8 @@ public class Main {
     }
 
     // MODIFIES: JSON_STORE file
-    // EFFECTS: saves the current Finflow state (accounts, payees, categories) to file 
+    // EFFECTS: saves the current Finflow state (accounts, payees, categories) to
+    // file
     private static void saveFinflow() {
         JsonWriter writer = new JsonWriter(JSON_STORE);
         try {
@@ -685,7 +719,7 @@ public class Main {
             System.out.println("Error: Unable to write to file " + JSON_STORE);
         }
     }
-    
+
     // MODIFIES: this
     // EFFECTS: loads Finflow state (accounts, payees, categories) from file
     private static void loadFinflow() {
