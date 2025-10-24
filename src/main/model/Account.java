@@ -2,7 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
-public class Account {
+import org.json.JSONObject;
+import org.json.JSONArray;
+import persistence.Writable;
+
+
+public class Account implements Writable {
     private String name;
     private ArrayList<Transaction> transactions;
 
@@ -80,6 +85,25 @@ public class Account {
         }
         Account account = (Account) obj;
         return name.equals(account.name);
+    }
+
+    @Override
+    // EFFECTS: returns this as JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("transactions", transactionsToJson());
+        return json;
+    }
+
+    // EFFECTS: returns transactions in this Account as a JSON array
+    private JSONArray transactionsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Transaction t : transactions) {
+            jsonArray.put(t.toJson());
+        }
+        return jsonArray;
     }
 
 }

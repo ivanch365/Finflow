@@ -8,13 +8,19 @@ import java.util.Scanner;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 import java.util.ArrayList;
+import java.util.List;
+
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 @ExcludeFromJacocoGeneratedReport
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
-    private static ArrayList<Account> accounts = new ArrayList<>();
-    private static ArrayList<Payee> payees = new ArrayList<>();
-    private static ArrayList<Category> categories = new ArrayList<>();
+    private static Finflow finflow = new Finflow();
+    private static final String JSON_STORE = "./data/finflow.json";
     private static Account currentAccount = null;
 
     public static void main(String[] args) {
@@ -22,8 +28,18 @@ public class Main {
         System.out.println("Welcome!");
 
         Main app = new Main();
+        app.loadOnStartup();
 
         app.run();
+    }
+
+    // EFFECTS: prompts user to load data from file on startup
+    private void loadOnStartup() {
+        System.out.print("Load previous data from " + JSON_STORE + "? (y/n): ");
+        String response = scanner.nextLine().trim().toLowerCase();
+        if (response.equals("y")) {
+            loadFinflow();
+        }
     }
 
     // EFFECTS: initializes application loop and runs it until user enters 'q' command, displays menu to user,
@@ -276,7 +292,7 @@ public class Main {
         Payee payee = findPayee(name);
         if (payee == null) {
             payee = new Payee(name);
-            payees.add(payee);
+            finflow.getPayees().add(payee);
             System.out.println("New payee '" + name + "' added.");
         }
         return payee;
@@ -290,7 +306,7 @@ public class Main {
         Category category = findCategory(name);
         if (category == null) {
             category = new Category(name);
-            categories.add(category);
+            finflow.getCategories().add(category);
             System.out.println("New category '" + name + "' added.");
         }
         return category;
@@ -382,7 +398,7 @@ public class Main {
         if (findAccount(name) != null) {
             System.out.println("Account '" + name + "' already exists.");
         } else {
-            accounts.add(new Account(name));
+            finflow.addAccount(new Account(name));
             System.out.println("Account '" + name + "' added.");
         }
     }
@@ -394,6 +410,8 @@ public class Main {
     // found.
     private static void selectAccount() {
         listAccounts();
+
+        List<Account> accounts = finflow.getAccounts();
         if (accounts.isEmpty()) {
             return;
         }
@@ -413,6 +431,7 @@ public class Main {
     // EFFECTS: prints list of all accounts with current balance, or message is the
     // list is empty
     private static void listAccounts() {
+        List<Account> accounts = finflow.getAccounts();
         if (accounts.isEmpty()) {
             System.out.println("No accounts found.");
         } else {
@@ -434,13 +453,14 @@ public class Main {
         if (findPayee(name) != null) {
             System.out.println("Payee '" + name + "' already exists.");
         } else {
-            payees.add(new Payee(name));
+            finflow.getPayees().add(new Payee(name));
             System.out.println("Payee '" + name + "' added.");
         }
     }
 
     // EFFECTS: prints list of all payees, or message is the list is empty
     private static void listPayees() {
+        List<Payee> payees = finflow.getPayees();
         if (payees.isEmpty()) {
             System.out.println("No payees found.");
         } else {
@@ -461,13 +481,14 @@ public class Main {
         if (findCategory(name) != null) {
             System.out.println("Category '" + name + "' already exists.");
         } else {
-            categories.add(new Category(name));
+            finflow.getCategories().add(new Category(name));
             System.out.println("Category '" + name + "' added.");
         }
     }
 
     // EFFECTS: prints a list of all categories, or message if the list is empty
     private static void listCategories() {
+        List<Category> categories = finflow.getCategories();
         if (categories.isEmpty()) {
             System.out.println("No categories found.");
         } else {
@@ -620,7 +641,7 @@ public class Main {
     // lowercase/uppercase cases) and returns the matching account object or null if
     // not found
     private static Account findAccount(String name) {
-        for (Account a : accounts) {
+        for (Account a : finflow.getAccounts()) {
             if (a.getName().equalsIgnoreCase(name)) {
                 return a;
             }
@@ -631,7 +652,7 @@ public class Main {
     // EFFECTS: searches payees list (does not take into account lowercase/uppercase
     // cases) and returns the matching payee object or null if not found
     private static Payee findPayee(String name) {
-        for (Payee p : payees) {
+        for (Payee p : finflow.getPayees()) {
             if (p.getName().equalsIgnoreCase(name)) {
                 return p;
             }
@@ -643,7 +664,7 @@ public class Main {
     // lowercase/uppercase cases) and returns the matching category object or null
     // if not found
     private static Category findCategory(String name) {
-        for (Category c : categories) {
+        for (Category c : finflow.getCategories()) {
             if (c.getName().equalsIgnoreCase(name)) {
                 return c;
             }
@@ -651,4 +672,30 @@ public class Main {
         return null;
     }
 
+    // MODIFIES: JSON_STORE file
+    // EFFECTS: saves the current Finflow state (accounts, payees, categories) to file 
+    private static void saveFinflow() {
+        JsonWriter writer = new JsonWriter(JSON_STORE);
+        try {
+            writer.open();
+            writer.write(finflow);
+            writer.close();
+            System.out.println("Successfully saved current state to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Error: Unable to write to file " + JSON_STORE);
+        }
+    }
+    
+    // MODIFIES: this
+    // EFFECTS: loads Finflow state (accounts, payees, categories) from file
+    private static void loadFinflow() {
+        JsonReader reader = new JsonReader(JSON_STORE);
+        try {
+            finflow = reader.read();
+            currentAccount = null;
+            System.out.println("Successfully loaded state from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Error: Unable to read from file " + JSON_STORE + ". Starting with empty data.");
+        }
+    }
 }

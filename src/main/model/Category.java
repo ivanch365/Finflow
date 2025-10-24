@@ -1,6 +1,9 @@
 package model;
 
-public class Category {
+import org.json.JSONObject;
+import persistence.Writable;
+
+public class Category implements Writable {
     private String name;
 
     // EFFECTS: constructs a category with the given name
@@ -39,4 +42,11 @@ public class Category {
         return name.equals(category.name);
     }
 
+    @Override
+    // EFFECTS: returns this as JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        return json;
+    }
 }

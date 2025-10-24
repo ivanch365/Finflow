@@ -1,6 +1,9 @@
 package model;
 
-public class Payee {
+import org.json.JSONObject;
+import persistence.Writable;
+
+public class Payee implements Writable {
     private String name;
 
     // EFFECTS: constructs payee with given name
@@ -38,4 +41,14 @@ public class Payee {
         Payee payee = (Payee) obj;
         return name.equals(payee.name);
     }
+
+    @Override
+    // EFFECTS: returns this as JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        return json;
+    }
+
+
 }

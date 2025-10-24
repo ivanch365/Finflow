@@ -3,7 +3,11 @@ package model;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class Transaction {
+import org.json.JSONObject;
+import persistence.Writable;
+
+
+public class Transaction implements Writable {
     private LocalDate date;
     private double amount;
     private Payee payee;
@@ -62,6 +66,20 @@ public class Transaction {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         return String.format("%s | $%.2f | %s | %s | %s",
         date.format(formatter), amount, payee, category, comment);
+    }
+
+    @Override
+    // EFFECTS: returns this as JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("date", date.toString());
+        json.put("amount", amount);
+
+        json.put("payeeName", payee.getName());
+        json.put("categoryName", category.getName());
+        json.put("comment", comment);
+        return json;
+
     }
 
 }
