@@ -4,8 +4,12 @@ import model.*;
 
 import java.time.LocalDate;
 import java.util.Scanner;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.util.ArrayList;
 
+@ExcludeFromJacocoGeneratedReport
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
     private static ArrayList<Account> accounts = new ArrayList<>();
