@@ -10,7 +10,6 @@ public class Categories {
         this.categories = new ArrayList<>();
     }
 
-    // REQUIRES: name is not null and non-empty string
     // MODIFIES: this (categories list)
     // EFFECTS: if category with given anme does not already exist, a new category
     //          is created and added to the list. otherwise, the list remains the same.
@@ -33,7 +32,6 @@ public class Categories {
         return categories.size();
     }
 
-    // REQUIRES: 0 <= n <= size()
     // EFFECTS: returns category at a specified index n, or null if the index is out of bounds
     public Category at(int n) {
         if (n >= 0 && n < categories.size()) {
@@ -42,7 +40,7 @@ public class Categories {
         return null;
     }
 
-    // REQUIRES: name is not null
+
     // EFFECTS: searches the list and returns the first category object whose name matches the given name,
     //          does not take into account lowercase/uppercase cases. Returns null if no match is found.
     public Category findByName(String name) {

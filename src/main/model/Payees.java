@@ -12,7 +12,7 @@ public class Payees {
 
     // REQUIRES: name is not null
     // MODIFIES: this (payees list)
-    // EFFECTS: creates a new payee and adds it tot the list only if payee with the same name
+    // EFFECTS: creates a new payee and adds it to the list only if payee with the same name
     //          does not already exist
     public void addPayee(String name) {
         Payee newPayee = new Payee(name);
@@ -34,7 +34,6 @@ public class Payees {
         return payees.size();
     }
 
-    // REQUIRES: 0 <= n < size()
     // EFFECTS: returns payee at specified index n, or null if the index is out of bounds
     public Payee at(int n) {
         if (n >= 0 && n < payees.size()) {

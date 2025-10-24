@@ -10,7 +10,6 @@ public class Accounts {
         this.accounts = new ArrayList<>();
     }
 
-    // REQUIRES: name is not null and is non-empty
     // MODIFIES: this (accounts list)
     // EFFECTS: if account with the given name (regardless of lowercase or any other case) does not 
     //          already exist, a new account object with given name is created and added to the account list.
@@ -34,7 +33,6 @@ public class Accounts {
         return accounts.size();
     }
 
-    // REQUIRES: 0 <= n < size()
     // EFFECTS: returns account at a specified index n, or null if the index is out of bounds
     public Account at(int n) {
         if (n >= 0 && n < accounts.size()) {

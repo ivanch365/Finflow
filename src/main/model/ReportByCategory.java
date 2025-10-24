@@ -20,25 +20,24 @@ public class ReportByCategory {
         categorySpends.clear();
 
         for (Transaction t : account.getTransactions()) {
-            if (t.getMonth() == month) {
-                if (t.getYear() == year) {
-                    Category cat = t.getCategory();
+            if (t.getMonth() != month || t.getYear() != year) {
+                continue;
+            }
 
-                    CategorySpend existing = null;
-                    for (CategorySpend cs : categorySpends) {
-                        if (cs.getCategory().equals(cat)) {
-                            existing = cs;
-                            break;
-                        }
-                    }
+            Category cat = t.getCategory();
 
-                    if (existing != null) {
-                        existing.addToTotal(t.getAmount());
-                    } else {
-                        categorySpends.add(new CategorySpend(cat, t.getAmount()));
-                    }
-                } else {
+            CategorySpend existing = null;
+            for (CategorySpend cs: categorySpends) {
+                if (cs.getCategory().equals(cat)) {
+                    existing = cs;
+                    break;
                 }
+            }
+
+            if (existing != null) {
+                existing.addToTotal(t.getAmount());
+            } else {
+                categorySpends.add(new CategorySpend(cat, t.getAmount()));
             }
         }
     }
