@@ -1,0 +1,14 @@
+{
+    "payees": [{"name": "MJ"}],
+    "accounts": [{
+        "name": "Test",
+        "transactions": [{
+            "date": "2025-10-24",
+            "payeeName": "MJ",
+            "amount": 100,
+            "comment": "cat",
+            "categoryName": "Cat"
+        }]
+    }],
+    "categories": [{"name": "Cat"}]
+}
