@@ -31,3 +31,5 @@ This project is of great interest to me because I believe that it is important t
 - As a user, I want to be able to to view my current balance.
 - As a user, I want to be able to generate and view a pie chart that showcases a proportion of my spending in each of the categories.
 - As a user, I want to be able to view a graphs that shows my balance over time.
+- As a user, I want the option to save the entire state of my budget data, including accounts, transactions, payees, and categories, to a designated file so that I can close the application without losing financial records.
+- As a user, I want the option to load the entire state of my budget data from a file when starting the application so that I can resume where I stopped at the end of previous session.
