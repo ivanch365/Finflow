@@ -23,7 +23,7 @@ public class JsonTest {
     }
 
     protected void checkTransaction(LocalDate date, double amount, String payeeName, String categoryName,
-    String comment, Transaction transaction) {
+            String comment, Transaction transaction) {
         assertEquals(date, transaction.getDate());
         assertEquals(amount, transaction.getAmount());
         assertEquals(comment, transaction.getComment());
