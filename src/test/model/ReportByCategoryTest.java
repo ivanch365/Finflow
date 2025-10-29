@@ -1,9 +1,5 @@
 package model;
 
-import model.Account;
-import model.Transaction;
-import model.Payee;
-import model.Category;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,9 +17,12 @@ public class ReportByCategoryTest {
     private ReportByCategory testReport;
     private Account testAccount;
     private Payee payee;
-    private Category food, transport, income, unspentCategory;
-    private final int MONTH = 1;
-    private final int YEAR = 2025;
+    private Category food;
+    private Category transport;
+    private Category income;
+    private Category unspentCategory;
+    private final int month = 1;
+    private final int year = 2025;
 
     private Transaction wrongMonthTransaction;
     private Transaction wrongYearTransaction;
@@ -38,11 +37,11 @@ public class ReportByCategoryTest {
         income = new Category("Income");
         unspentCategory = new Category("Entertainment");
 
-        LocalDate dateInMonth = LocalDate.of(YEAR, MONTH, 15);
+        LocalDate dateInMonth = LocalDate.of(year, month, 15);
         LocalDate dateOutOfMonth = LocalDate.of(2024, 12, 10);
         wrongMonthTransaction = new Transaction(dateOutOfMonth, -100.00, payee, food, "Old food Dec");
 
-        LocalDate dateSameMonthWrongYear = LocalDate.of(2024, MONTH,5);
+        LocalDate dateSameMonthWrongYear = LocalDate.of(2024, month,5);
         wrongYearTransaction = new Transaction(dateSameMonthWrongYear, -10.00, payee, food, "Old Jan food");
 
         testAccount.addTransaction(wrongYearTransaction);
@@ -76,8 +75,8 @@ public class ReportByCategoryTest {
     }
 
     @Test
-    void testFindCategorySpend_NotFound() {
-        testReport.generateReport(testAccount, MONTH, YEAR);
+    void testFindCategorySpendNotFound() {
+        testReport.generateReport(testAccount, month, year);
         List<CategorySpend> report = testReport.getCategorySpends();
 
         assertNull(findCategorySpend(report, unspentCategory));
@@ -87,29 +86,29 @@ public class ReportByCategoryTest {
     }
 
     @Test
-    void testGenerateReport_ExcludesWrongMonth() {
+    void testGenerateReportExcludesWrongMonth() {
         Account tempAccount = new Account("temp");
         tempAccount.addTransaction(wrongMonthTransaction);
 
         ReportByCategory tempReport = new ReportByCategory();
-        tempReport.generateReport(tempAccount, MONTH, YEAR);
+        tempReport.generateReport(tempAccount, month, year);
 
         assertTrue(tempReport.getCategorySpends().isEmpty());
     }
 
     @Test
-    void testGenerateReport_ExcludesWrongYear() {
+    void testGenerateReportExcludesWrongYear() {
         Category testCat = new Category("Test");
         Payee testPayee = new Payee("Test");
 
         Account tempAccount = new Account("temp");
 
-        LocalDate dateWrongYear = LocalDate.of(2024,MONTH,1);
+        LocalDate dateWrongYear = LocalDate.of(2024,month,1);
         Transaction tx = new Transaction(dateWrongYear, -1.00, testPayee, testCat, "Wrong year tx");
         tempAccount.addTransaction(tx);
 
         ReportByCategory tempReport = new ReportByCategory();
-        tempReport.generateReport(tempAccount, MONTH, YEAR);
+        tempReport.generateReport(tempAccount, month, year);
 
         assertTrue(tempReport.getCategorySpends().isEmpty());
 
@@ -117,15 +116,15 @@ public class ReportByCategoryTest {
     }
 
     @Test
-    void testGenerateReport_CorrectMonthAndYear() {
-        testReport.generateReport(testAccount, MONTH, YEAR);
+    void testGenerateReportCorrectMonthAndYear() {
+        testReport.generateReport(testAccount, month, year);
 
         assertEquals(3, testReport.getCategorySpends().size());
     }
 
     @Test
-    void testGenerateReport_CorrectAggregate() {
-        testReport.generateReport(testAccount, MONTH, YEAR);
+    void testGenerateReportCorrectAggregate() {
+        testReport.generateReport(testAccount, month, year);
 
         List<CategorySpend> report = testReport.getCategorySpends();
 
@@ -141,15 +140,15 @@ public class ReportByCategoryTest {
     }
 
     @Test
-    void testGenerateReport_NoTransactionsForDate() {
+    void testGenerateReportNoTransactionsForDate() {
         testReport.generateReport(testAccount, 5, 2025);
         assertTrue(testReport.getCategorySpends().isEmpty());
 
     }
 
     @Test
-    void testGenerateReport_ClearsPreviousData() {
-        testReport.generateReport(testAccount, MONTH, YEAR);
+    void testGenerateReportClearsPreviousData() {
+        testReport.generateReport(testAccount, month, year);
         assertEquals(3, testReport.getCategorySpends().size());
 
         testReport.generateReport(testAccount, 5, 2025);
@@ -158,17 +157,17 @@ public class ReportByCategoryTest {
     }
 
     @Test
-    void testGenerateReport_CoversYear() {
+    void testGenerateReportCoversYear() {
         ReportByCategory report = new ReportByCategory();
         Account account = new Account("Coverage acc");
         Payee payee = new Payee("Coverage payee");
         Category category = new Category("Coverage category");
 
-        LocalDate wrongYearDate = LocalDate.of(2024, MONTH,10);
+        LocalDate wrongYearDate = LocalDate.of(2024, month,10);
         Transaction tx = new Transaction(wrongYearDate, -20.00, payee, category, "Wrong year tx");
         account.addTransaction(tx);
 
-        report.generateReport(account, MONTH, YEAR);
+        report.generateReport(account, month, year);
 
         assertTrue(report.getCategorySpends().isEmpty());
     }

@@ -1,7 +1,5 @@
 package model;
 
-import model.Payee;
-import model.Payees;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;

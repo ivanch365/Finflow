@@ -25,8 +25,9 @@ public class JsonWriterTest extends JsonTest {
             writer.open();
             fail("IOException was expected.");
         } catch (IOException e) {
+            // expected
         }
-        
+
     }
 
     @Test
@@ -51,51 +52,64 @@ public class JsonWriterTest extends JsonTest {
 
     @Test
     void testWriterGeneralFinflow() {
+        Finflow originalFinflow = new Finflow();
         try {
-            Finflow f = new Finflow();
-            Account acc1 = new Account("Chequing");
-            Account acc2 = new Account("Credit Card");
-            Payee p1 = new Payee("Groceries");
-            Category c1 = new Category("Food");
-
-            f.addAccount(acc1);
-            f.addAccount(acc2);
-            f.addPayee(p1);
-            f.addCategory(c1);
-
-            Transaction t0_deposit = new Transaction(LocalDate.of(2023,11,1),100.00,p1,c1,"Initial Deposit");
-            acc1.getTransactions().add(t0_deposit);
-
-            Transaction t1_withdrawal = new Transaction(LocalDate.of(2023,11,20), -55.50, p1,c1,"Weekly shopping");
-            acc1.getTransactions().add(t1_withdrawal);
-
-            Transaction t2_payment = new Transaction(LocalDate.of(2023,10,1),50.00,p1,c1,"Credit card payment");
-            acc2.getTransactions().add(t2_payment);
-
-            JsonWriter writer = new JsonWriter("./data/testWriterGeneralFinflow.json");
-            writer.open();
-            writer.write(f);
-            writer.close();
+            
+            setupAndWriteFinflow(originalFinflow);
 
             JsonReader reader = new JsonReader("./data/testWriterGeneralFinflow.json");
             Finflow loadedFinflow = reader.read();
 
-            List<Account> accounts = loadedFinflow.getAccounts();
-            assertEquals(2, accounts.size());
-            checkAccount("Chequing", 2, accounts.get(0));
-            checkAccount("Credit Card", 1, accounts.get(1));
+            checkLoadedAccounts(loadedFinflow);
+            checkLoadedTransactions(loadedFinflow);
 
-            Transaction t1Loaded = accounts.get(0).getTransactions().get(1);
-            checkTransaction(LocalDate.of(2023,11,20),-55.50,"Groceries","Food","Weekly shopping",t1Loaded);
-
-            Transaction t0Loaded = accounts.get(0).getTransactions().get(0);
-            checkTransaction(LocalDate.of(2023,11,1), 100.00, "Groceries", "Food", "Initial Deposit", t0Loaded);
-
-            
         } catch (IOException e) {
             fail("Exception should not have been thrown:" + e.getMessage());
         }
     }
 
-    
+    private void setupAndWriteFinflow(Finflow f) throws IOException {
+        Account acc1 = new Account("Chequing");
+        Account acc2 = new Account("Credit Card");
+        Payee p1 = new Payee("Groceries");
+        Category c1 = new Category("Food");
+
+        f.addAccount(acc1);
+        f.addAccount(acc2);
+        f.addPayee(p1);
+        f.addCategory(c1);
+
+        Transaction t0deposit = new Transaction(LocalDate.of(2023, 11, 1), 100.00, p1, c1, "Initial Deposit");
+        acc1.getTransactions().add(t0deposit);
+
+        Transaction t1withdrawal = new Transaction(LocalDate.of(2023, 11, 20), -55.50, p1, c1, "Weekly shopping");
+        acc1.getTransactions().add(t1withdrawal);
+
+        Transaction t2payment = new Transaction(LocalDate.of(2023, 10, 1), 50.00, p1, c1, "Credit card payment");
+        acc2.getTransactions().add(t2payment);
+
+        JsonWriter writer = new JsonWriter("./data/testWriterGeneralFinflow.json");
+        writer.open();
+        writer.write(f);
+        writer.close();
+    }
+
+    private void checkLoadedAccounts(Finflow loadedFinflow) {
+        List<Account> accounts = loadedFinflow.getAccounts();
+        assertEquals(2, accounts.size());
+        checkAccount("Chequing", 2, accounts.get(0));
+        checkAccount("Credit Card", 1, accounts.get(1));
+    }
+
+    private void checkLoadedTransactions(Finflow loadedFinflow) {
+        List<Account> accounts = loadedFinflow.getAccounts();
+
+        Transaction t1Loaded = accounts.get(0).getTransactions().get(1);
+        checkTransaction(LocalDate.of(2023, 11, 20), -55.50, "Groceries", "Food", "Weekly shopping", t1Loaded);
+
+        Transaction t0Loaded = accounts.get(0).getTransactions().get(0);
+        checkTransaction(LocalDate.of(2023, 11, 1), 100.00, "Groceries", "Food", "Initial Deposit", t0Loaded);
+
+    }
+
 }

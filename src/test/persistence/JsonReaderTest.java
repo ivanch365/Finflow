@@ -1,8 +1,6 @@
 package persistence;
 
 import model.Account;
-import model.Category;
-import model.Payee;
 import model.Transaction;
 import model.Finflow;
 import org.junit.jupiter.api.Test;
@@ -25,7 +23,7 @@ public class JsonReaderTest extends JsonTest {
             Finflow f = reader.read();
             fail("IOException expected");
         } catch (IOException e) {
-            
+            // expected
         }
     }
 
@@ -48,32 +46,44 @@ public class JsonReaderTest extends JsonTest {
         try {
             Finflow f = reader.read();
 
-            List<Account> accounts = f.getAccounts();
-            assertEquals(2, accounts.size());
-            checkAccount("Chequing", 1, accounts.get(0));
-            checkAccount("Savings", 1, accounts.get(1));
-
-            assertEquals(3, f.getPayees().size());
-            checkPayee("Landlord", f.getPayees().get(0));
-            checkPayee("Starbucks", f.getPayees().get(1));
-            checkPayee("Work", f.getPayees().get(2));
-
-            assertEquals(3, f.getCategories().size());
-            checkCategory("Rent", f.getCategories().get(0));
-            checkCategory("Food", f.getCategories().get(1));
-            checkCategory("Salary", f.getCategories().get(2));
-
-            Account chequing = accounts.get(0);
-            Transaction t1 = chequing.getTransactions().get(0);
-            checkTransaction(LocalDate.of(2023,10,15),-1500.00,"Landlord","Rent","Monthly rent", t1);
-
-            Account savings = accounts.get(1);
-            Transaction t2 = savings.getTransactions().get(0);
-            checkTransaction(LocalDate.of(2023,10,1),3000.00,"Work","Salary","Paycheck", t2);
+            checkAccounts(f);
+            checkPayees(f);
+            checkCategories(f);
+            checkTransactions(f);
 
         } catch (IOException e) {
             fail("Could not read from file: " + e.getMessage());
         }
     }
 
+    private void checkAccounts(Finflow f) {
+        List<Account> accounts = f.getAccounts();
+        assertEquals(2, accounts.size());
+        checkAccount("Chequing", 1, accounts.get(0));
+        checkAccount("Savings", 1, accounts.get(1));
+    }
+
+    private void checkPayees(Finflow f) {
+        assertEquals(3, f.getPayees().size());
+        checkPayee("Landlord", f.getPayees().get(0));
+        checkPayee("Starbucks", f.getPayees().get(1));
+        checkPayee("Work", f.getPayees().get(2));
+    }
+
+    private void checkCategories(Finflow f) {
+        assertEquals(3, f.getCategories().size());
+        checkCategory("Rent", f.getCategories().get(0));
+        checkCategory("Food", f.getCategories().get(1));
+        checkCategory("Salary", f.getCategories().get(2));
+    }
+
+    private void checkTransactions(Finflow f) {
+        Account chequing = f.getAccounts().get(0);
+        Transaction t1 = chequing.getTransactions().get(0);
+        checkTransaction(LocalDate.of(2023, 10,15), -1500.00, "Landlord", "Rent", "Monthly rent", t1);
+
+        Account savings = f.getAccounts().get(1);
+        Transaction t2 = savings.getTransactions().get(0);
+        checkTransaction(LocalDate.of(2023, 10,1), 3000.00, "Work", "Salary", "Paycheck", t2);
+    }
 }

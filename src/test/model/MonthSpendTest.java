@@ -11,20 +11,20 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 public class MonthSpendTest {
 
     private MonthSpend testMonthSpend;
-    private final int MONTH = 10;
-    private final int YEAR = 2025;
-    private final double INITIAL_TOTAL = 1500.00;
+    private final int month = 10;
+    private final int year = 2025;
+    private final double initial = 1500.00;
 
     @BeforeEach
     void runBefore() {
-        testMonthSpend = new MonthSpend(MONTH, YEAR, INITIAL_TOTAL);
+        testMonthSpend = new MonthSpend(month, year, initial);
     }
 
     @Test
     void testConstructor() {
-        assertEquals(MONTH, testMonthSpend.getMonth());
-        assertEquals(YEAR, testMonthSpend.getYear());
-        assertEquals(INITIAL_TOTAL, testMonthSpend.getTotal());
+        assertEquals(month, testMonthSpend.getMonth());
+        assertEquals(year, testMonthSpend.getYear());
+        assertEquals(initial, testMonthSpend.getTotal());
     }
 
     @Test
@@ -34,7 +34,7 @@ public class MonthSpendTest {
     }
 
     @Test
-    void testAddToTotal_Negative() {
+    void testAddToTotalNegative() {
         testMonthSpend.addToTotal(-50.00);
         assertEquals(1450.00, testMonthSpend.getTotal());
     }
@@ -46,14 +46,14 @@ public class MonthSpendTest {
     }
 
     @Test
-    void testToString_DifferentMonth() {
+    void testToStringDifferentMonth() {
         MonthSpend ms = new MonthSpend(1, 2024, 100.00);
         String expected = "January 2024: $100.00";
         assertEquals(expected, ms.toString());
     }
 
     @Test
-    void testToString_DifferentYear() {
+    void testToStringDifferentYear() {
         MonthSpend ms = new MonthSpend(5, 1991, 1300.20);
         String expected = "May 1991: $1300.20";
         assertEquals(expected, ms.toString());

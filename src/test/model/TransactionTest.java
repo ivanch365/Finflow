@@ -1,9 +1,5 @@
 package model;
 
-import model.Transaction;
-import model.Payee;
-import model.Category;
-
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -110,7 +106,7 @@ public class TransactionTest {
         assertTrue(result.contains("-300.0"));
         assertTrue(result.contains("Amazon"));
         assertTrue(result.contains("Electronics"));
-         assertTrue(result.contains("New headphones"));
+        assertTrue(result.contains("New headphones"));
 
 
     }

@@ -12,38 +12,38 @@ public class CategorySpendTest {
 
     private Category testCategory;
     private CategorySpend testCategorySpend;
-    private final double INITIAL_TOTAL = 50.00;
+    private final double initial = 50.00;
 
     @BeforeEach
     void runBefore() {
         testCategory = new Category("Entertainment");
-        testCategorySpend = new CategorySpend(testCategory, INITIAL_TOTAL);
+        testCategorySpend = new CategorySpend(testCategory, initial);
 
     }
 
     @Test
     void testConstructor() {
         assertEquals(testCategory, testCategorySpend.getCategory());
-        assertEquals(INITIAL_TOTAL, testCategorySpend.getTotal());
+        assertEquals(initial, testCategorySpend.getTotal());
 
     }
 
     @Test
-    void testAddToTotal_PositiveAmount() {
+    void testAddToTotalPositiveAmount() {
         testCategorySpend.addToTotal(25.50);
         assertEquals(75.50, testCategorySpend.getTotal());
 
     }
 
     @Test
-    void testAddToTotal_NegativeAmount() {
+    void testAddToTotalNegativeAmount() {
         testCategorySpend.addToTotal(-10.00);
         assertEquals(40.00, testCategorySpend.getTotal());
 
     }
 
     @Test
-    void testAddToTotal_MultipleAmounts() {
+    void testAddToTotalMultipleAmounts() {
         testCategorySpend.addToTotal(100.00);
         testCategorySpend.addToTotal(50.00);
         testCategorySpend.addToTotal(-20.00);
@@ -52,13 +52,13 @@ public class CategorySpendTest {
     }
 
     @Test
-    void testToString_Positive() {
+    void testToStringPositive() {
         String expected = "Entertainment: $50.00";
         assertEquals(expected, testCategorySpend.toString());
     }
 
     @Test
-    void testToString_Negative() {
+    void testToStringNegative() {
         CategorySpend cs = new CategorySpend(new Category("Bills"), -25.00);
         String expected = "Bills: $-25.00";
         assertEquals(expected, cs.toString());

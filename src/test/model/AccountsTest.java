@@ -1,7 +1,5 @@
 package model;
 
-import model.Account;
-import model.Accounts;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -47,7 +45,7 @@ public class AccountsTest {
     }
 
     @Test
-    void testAddDuplicateAccount_SameCase() {
+    void testAddDuplicateAccountSameCase() {
         testAccounts.addAccount(CHECKING);
         testAccounts.addAccount(CHECKING);
 
@@ -56,7 +54,7 @@ public class AccountsTest {
     }
 
     @Test
-    void testAddDuplicateAccount_DifferentCase() {
+    void testAddDuplicateAccountDifferentCase() {
         testAccounts.addAccount(CHECKING);
         testAccounts.addAccount("checking");
 
@@ -112,7 +110,7 @@ public class AccountsTest {
     }
 
     @Test
-    void testFindByName_Found() {
+    void testFindByNameFound() {
         testAccounts.addAccount(CHECKING);
         testAccounts.addAccount(SAVINGS);
 
@@ -122,7 +120,7 @@ public class AccountsTest {
     }
 
     @Test
-    void testFindByName_CaseSensitivity() {
+    void testFindByNameCaseSensitivity() {
         testAccounts.addAccount(CREDIT);
 
         Account found = testAccounts.findByName("credit card");
@@ -131,7 +129,7 @@ public class AccountsTest {
     }
 
     @Test
-    void testFindByName_NotFound() {
+    void testFindByNameNotFound() {
         testAccounts.addAccount(CHECKING);
 
         Account found = testAccounts.findByName("NonExistent");

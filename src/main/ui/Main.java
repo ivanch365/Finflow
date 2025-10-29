@@ -7,7 +7,6 @@ import java.util.Scanner;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import persistence.JsonReader;

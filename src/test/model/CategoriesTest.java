@@ -1,7 +1,5 @@
 package model;
 
-import model.Category;
-import model.Categories;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -38,7 +36,7 @@ public class CategoriesTest {
     }
 
     @Test
-    void testAt_IndexOutOfBounds() {
+    void testAtIndexOutOfBounds() {
         testCategories.addCategory(FOOD);
 
         assertNull(testCategories.at(-1));
@@ -60,7 +58,7 @@ public class CategoriesTest {
     }
 
     @Test
-    void testAddDuplicateCategory_SameCase() {
+    void testAddDuplicateCategorySameCase() {
         testCategories.addCategory(FOOD);
         testCategories.addCategory(FOOD);
 
@@ -68,7 +66,7 @@ public class CategoriesTest {
     }
 
     @Test
-    void testAddDuplicateCategory_DifferentCase() {
+    void testAddDuplicateCategoryDifferentCase() {
         testCategories.addCategory(FOOD);
         testCategories.addCategory("food");
 
@@ -94,7 +92,7 @@ public class CategoriesTest {
     }
 
     @Test
-    void testFindByName_Found() {
+    void testFindByNameFound() {
         testCategories.addCategory(FOOD);
         testCategories.addCategory(INCOME);
 
@@ -104,7 +102,7 @@ public class CategoriesTest {
     }
 
     @Test
-    void testFindByName_NotFound() {
+    void testFindByNameNotFound() {
         testCategories.addCategory(FOOD);
 
         Category found = testCategories.findByName("Bills");

@@ -1,9 +1,5 @@
 package model;
 
-import model.Account;
-import model.Transaction;
-import model.Payee;
-import model.Category;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +16,8 @@ public class ReportByMonthTest {
 
     private ReportByMonth testReport;
     private Account testAccount;
-    private LocalDate date1, date2;
+    private LocalDate date1;
+    private LocalDate date2;
     private Payee payee;
     private Category category;
 
@@ -62,7 +59,7 @@ public class ReportByMonthTest {
     }
 
     @Test
-    void testFindMonthSpend_NotFound() {
+    void testFindMonthSpendNotFound() {
         testReport.generateReport(testAccount);
         List<MonthSpend> report = testReport.getMonthSpends();
 
@@ -73,13 +70,13 @@ public class ReportByMonthTest {
     }
 
     @Test
-    void testGenerateReport_CorrectNumberOfMonths() {
+    void testGenerateReportCorrectNumberOfMonths() {
         testReport.generateReport(testAccount);
         assertEquals(3, testReport.getMonthSpends().size());
     }
 
     @Test
-    void testGenerateReport_CorrectAmounts() {
+    void testGenerateReportCorrectAmounts() {
         testReport.generateReport(testAccount);
 
         List<MonthSpend> report = testReport.getMonthSpends();
@@ -101,14 +98,14 @@ public class ReportByMonthTest {
     }
 
     @Test
-    void testGenerateReport_NoTransactions() {
+    void testGenerateReportNoTransactions() {
         Account emptyAccount = new Account("Empty");
         testReport.generateReport(emptyAccount);
         assertTrue(testReport.getMonthSpends().isEmpty());
     }
 
     @Test
-    void testGenerateReport_ClearsPreviousData() {
+    void testGenerateReportClearsPreviousData() {
         testReport.generateReport(testAccount);
         assertEquals(3, testReport.getMonthSpends().size());
 

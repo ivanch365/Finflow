@@ -1,10 +1,5 @@
 package model;
 
-import model.Account;
-import model.Transaction;
-import model.Payee;
-import model.Category;
-
 import java.time.LocalDate;
 import java.util.List;
 
@@ -104,13 +99,14 @@ public class AccountTest {
     void testDeleteNonExistentTransaction() {
         testAccount.addTransaction(initialDeposit);
         testAccount.addTransaction(t1);
-        Transaction nonExistent = new Transaction(testDate, 999.0, new Payee("Unknown"), new Category("Miscellaneous"), "");
+        Transaction nonExistent = new Transaction(testDate, 999.0,
+                new Payee("Unknown"), new Category("Miscellaneous"), "");
 
         testAccount.deleteTransaction(nonExistent);
 
         assertEquals(2, testAccount.getTransactions().size());
         assertEquals(75.0, testAccount.balance());
-    
+
     }
 
     @Test
@@ -146,14 +142,15 @@ public class AccountTest {
     }
 
     @Test
-    void testAddTransaction_InsufficientFunds() {
+    void testAddTransactionInsufficientFunds() {
         Transaction deposit = new Transaction(testDate, 50.0, t3.getPayee(), t3.getCategory(), "Initial Deposit");
         testAccount.addTransaction(deposit);
 
         assertEquals(1, testAccount.getTransactions().size());
         assertEquals(50.0, testAccount.balance());
 
-        Transaction overfundAttempt = new Transaction(testDate, -51.0, t1.getPayee(), t1.getCategory(), "Attempt to withdraw more that available");
+        Transaction overfundAttempt = new Transaction(testDate, -51.0, t1.getPayee(),
+                t1.getCategory(), "Attempt to withdraw more that available");
         testAccount.addTransaction(overfundAttempt);
 
         assertEquals(1, testAccount.getTransactions().size());
@@ -168,33 +165,32 @@ public class AccountTest {
     }
 
     @Test
-    void testEquals_SameReference() {
+    void testEqualsSameReference() {
         assertTrue(testAccount.equals(testAccount));
     }
 
     @Test
-    void testEquals_SameNameSameCase() {
+    void testEqualsSameNameSameCase() {
         assertTrue(testAccount.equals(sameNameAccount));
     }
 
     @Test
-    void testEquals_NullObj() {
+    void testEqualsNullObj() {
         assertFalse(testAccount.equals(null));
     }
 
     @Test
-    void testEquals_DifferentClass() {
+    void testEqualsDifferentClass() {
         assertFalse(testAccount.equals("Not an Account"));
     }
 
     @Test
-    void testEquals_DifferentName() {
+    void testEqualsDifferentName() {
         assertFalse(testAccount.equals(differentNameAccount));
     }
 
     @Test
-    void testEquals_SameNameDifferentCase_CaseSens() {
+    void testEqualsSameNameDifferentCaseCaseSens() {
         assertFalse(testAccount.equals(sameNameDifferentCase));
     }
 }
-

@@ -1,14 +1,23 @@
 {
-    "payees": [{"name": "MJ"}],
+    "payees": [{"name": "ubc"}],
     "accounts": [{
-        "name": "Test",
-        "transactions": [{
-            "date": "2025-10-24",
-            "payeeName": "MJ",
-            "amount": 100,
-            "comment": "cat",
-            "categoryName": "Cat"
-        }]
+        "name": "test",
+        "transactions": [
+            {
+                "date": "2025-10-26",
+                "payeeName": "ubc",
+                "amount": 100,
+                "comment": "test",
+                "categoryName": "test"
+            },
+            {
+                "date": "2025-10-26",
+                "payeeName": "ubc",
+                "amount": -100,
+                "comment": "test",
+                "categoryName": "test"
+            }
+        ]
     }],
-    "categories": [{"name": "Cat"}]
+    "categories": [{"name": "test"}]
 }

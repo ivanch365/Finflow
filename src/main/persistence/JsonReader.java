@@ -25,7 +25,7 @@ public class JsonReader {
     }
 
     // EFFECTS: reads Finflow from file and returns it;
-    //          throws IOException if an error occurs reading data from file
+    // throws IOException if an error occurs reading data from file
     public Finflow read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
@@ -112,17 +112,16 @@ public class JsonReader {
 
         String payeeName = jsonObject.getString("payeeName");
         Payee payee = finflow.getPayees().stream().filter(p -> p.getName().equalsIgnoreCase(payeeName))
-        .findFirst()
-        .orElse(new Payee(payeeName));
+                .findFirst()
+                .orElse(new Payee(payeeName));
 
         String categoryName = jsonObject.getString("categoryName");
         Category category = finflow.getCategories().stream().filter(c -> c.getName().equalsIgnoreCase(categoryName))
-        .findFirst()
-        .orElse(new Category(categoryName));
+                .findFirst()
+                .orElse(new Category(categoryName));
 
         Transaction transaction = new Transaction(date, amount, payee, category, comment);
         account.getTransactions().add(transaction);
     }
-
 
 }
