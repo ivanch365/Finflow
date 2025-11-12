@@ -21,7 +21,7 @@ The interface of the program will allow for an easy **monitoring of cash flow**,
 This project is of great interest to me because I believe that it is important to improve financial literacy at a young age. An application like this facilitates the process of tracking one's budget and gaining insights into current spending patterns, thus allowing to plan and make decisions to reconsider future spending. 
 
 ## User Stories
-### **Transactions**
+### **Transactions and expenses**
 - As a user, I want to be able to add a new transaction to my financial records and specify the date, amount, type (deposit or payment), recipient/sender, description, and spending category.
 - As a user, I want to be able to add an arbitrary number of new transactions.
 - As a user, I want to be able to view a list of transactions or remove any particular transaction.
