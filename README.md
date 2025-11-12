@@ -21,17 +21,17 @@ The interface of the program will allow for an easy **monitoring of cash flow**,
 This project is of great interest to me because I believe that it is important to improve financial literacy at a young age. An application like this facilitates the process of tracking one's budget and gaining insights into current spending patterns, thus allowing to plan and make decisions to reconsider future spending. 
 
 ## User Stories
-### ***Transactions**
+### **Transactions**
 - As a user, I want to be able to add a new transaction to my financial records and specify the date, amount, type (deposit or payment), recipient/sender, description, and spending category.
 - As a user, I want to be able to add an arbitrary number of new transactions.
 - As a user, I want to be able to view a list of transactions or remove any particular transaction.
 - As a user, I want to be able to view a list of all transactions within a specified timeframe. 
 - As a user, I want to be able to categorize a transaction and assign it to a category like *"food"*, *"rent"*, *"entertainment"*.
 - As a user, I want to be able to add an expense category to the list of expense categories. 
-### ***Balance and graphs**
+### **Balance and graphs**
 - As a user, I want to be able to to view my current balance.
 - As a user, I want to be able to generate and view a pie chart that showcases a proportion of my spending in each of the categories.
 - As a user, I want to be able to view graphs that shows my balance over time.
-### ***Safe and load**
+### **Safe and load**
 - As a user, I want the option to save the entire state of my budget data, including accounts, transactions, payees, and categories, to a designated file so that I can close the application without losing financial records.
 - As a user, I want the option to load the entire state of my budget data from a file when starting the application so that I can resume where I stopped at the end of previous session.
