@@ -8,6 +8,7 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.List;
 
+// simple frame to display filtered subset of transactions and button to reset main view
 public class FilteredTransactionPanel extends JFrame implements ActionListener {
     private FinflowGUI gui;
     private List<Transaction> filteredTransactions;
