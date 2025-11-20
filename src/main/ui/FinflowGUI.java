@@ -88,7 +88,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
         createMenuItem(accountMenu, "Add new account", "ADD_ACCOUNT");
 
         addTransactionMenuItem = createMenuItem(actionMenu, "Add new transaction", "ADD_TRANSACTION");
-        filterTransactionMenuItem = createMenuItem(actionMenu, "Filter transaction by date", "FILTER_TRANSACTIONS");
+        filterTransactionMenuItem = createMenuItem(actionMenu, "Filter transactions by date", "FILTER_TRANSACTIONS");
 
         createMenuItem(actionMenu, "Show all transactions", "SHOW_ALL");
 
