@@ -378,28 +378,41 @@ public class FinflowGUI extends JFrame implements ActionListener {
     private void addAccountDialog() {
         String name = JOptionPane.showInputDialog(this, "Enter new account name:", "Add account",
                 JOptionPane.PLAIN_MESSAGE);
-        if (name != null && !name.trim().isEmpty()) {
-            Account existing = null;
-            for (Account a : finflow.getAccounts()) {
-                if (a.getName().equalsIgnoreCase(name.trim())) {
-                    existing = a;
-                    break;
-                }
-            }
 
-            if (existing == null) {
-                Account newAccount = new Account(name.trim());
-                finflow.addAccount(newAccount);
-                JOptionPane.showMessageDialog(this, "Account '" + name.trim() + "' added.", "Success",
-                        JOptionPane.INFORMATION_MESSAGE);
-                if (currentAccount == null) {
-                    currentAccount = newAccount;
-                }
-                updateStatus();
-            } else {
-                JOptionPane.showMessageDialog(this, "Account '" + name.trim() + "' already exists.", "Error",
-                        JOptionPane.ERROR_MESSAGE);
+        if (name != null && !name.trim().isEmpty()) {
+            processNewAccountName(name);
+        }
+    }
+
+    // MODIFIES: finflow, currentAccount
+    // EFFECTS: checks if account name exists
+    // if not, creates new account, adds it to finflow, sets it as current if none
+    // is set, updates GUI
+    // displays success or error message
+    private void processNewAccountName(String name) {
+        String trimmedName = name.trim();
+        Account existing = null;
+
+        for (Account a : finflow.getAccounts()) {
+            if (a.getName().equalsIgnoreCase(trimmedName)) {
+                existing = a;
+                break;
             }
+        }
+
+        if (existing == null) {
+            Account newAccount = new Account(trimmedName);
+            finflow.addAccount(newAccount);
+            JOptionPane.showMessageDialog(this, "Account '" + trimmedName + "' added.", "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
+
+            if (currentAccount == null) {
+                currentAccount = newAccount;
+            }
+            updateStatus();
+        } else {
+            JOptionPane.showMessageDialog(this, "Account '" + trimmedName + "' already exists.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
