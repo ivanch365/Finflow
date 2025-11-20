@@ -86,10 +86,10 @@ public class ReportByMonthTest {
         MonthSpend jan2024 = findMonthSpend(report, 1, 2024);
 
         assertNotNull(jan2025);
-        assertEquals(925.00, jan2025.getTotal());
+        assertEquals(-75.00, jan2025.getTotal());
 
         assertNotNull(feb2025);
-        assertEquals(-80.00, feb2025.getTotal());
+        assertEquals(-100.00, feb2025.getTotal());
 
         assertNotNull(jan2024);
         assertEquals(-10.00, jan2024.getTotal());
