@@ -3,7 +3,8 @@
         {"name": "Google"},
         {"name": "BP"},
         {"name": "SaveOnFoods"},
-        {"name": "Someone"}
+        {"name": "Someone"},
+        {"name": "awdawd"}
     ],
     "accounts": [
         {
@@ -36,11 +37,22 @@
                     "amount": -500,
                     "comment": "",
                     "categoryName": "Miscellaneous"
+                },
+                {
+                    "date": "2025-11-18",
+                    "payeeName": "awdawd",
+                    "amount": -100,
+                    "comment": "awdawd",
+                    "categoryName": "awdawd"
                 }
             ]
         },
         {
             "name": "Test",
+            "transactions": []
+        },
+        {
+            "name": "Main account",
             "transactions": []
         }
     ],
@@ -49,6 +61,9 @@
         {"name": "Rent"},
         {"name": "Salary"},
         {"name": "Gas"},
-        {"name": "Miscellaneous"}
+        {"name": "Miscellaneous"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
+        {"name": "awdawd"}
     ]
 }
