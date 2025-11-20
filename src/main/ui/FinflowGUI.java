@@ -58,7 +58,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
         balanceLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
         add(balanceLabel, BorderLayout.NORTH);
 
-        mainContentPanel = new JPanel(new GridLayour(1,2));
+        mainContentPanel = new JPanel(new GridLayout(1,2));
         transactionPanel = new TransactionPanel(this);
         chartPanel = new ChartPanel(this);
 
@@ -67,7 +67,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
         add(mainContentPanel, BorderLayout.CENTER);
 
         centreOnScreen();
-        serVisible(true);
+        setVisible(true);
 
         promptLoadData();
     }
@@ -90,7 +90,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
 
         menuBar.add(fileMenu);
         menuBar.add(accountMenu);
-        menu.add(actionMenu);
+        menuBar.add(actionMenu);
         setJMenuBar(menuBar);
     }
 
@@ -189,7 +189,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
         if (currentAccount != null) {
             balanceLabel.setText(String.format("Current Account: %s | Balance: $%.2f",
             currentAccount.getName(), currentAccount.balance()));
-            transactionPanel.updateTransactionlist(currentAccount.getTransactions());
+            transactionPanel.updateTransactionList(currentAccount.getTransactions());
             chartPanel.repaint();
         } else {
             balanceLabel.setText("Status: no account selected");
@@ -260,7 +260,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
             writer.open();
             writer.write(finflow);
             writer.close();
-            JOptionPane.showMEssageDialog(this, "Successfully saved state to " + JSON_STORE, "Save successful", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Successfully saved state to " + JSON_STORE, "Save successful", JOptionPane.INFORMATION_MESSAGE);
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Error: unable to write to file " + JSON_STORE, "Save error", JOptionPane.ERROR_MESSAGE);
         }
