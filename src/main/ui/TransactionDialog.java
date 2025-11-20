@@ -96,7 +96,7 @@ public class TransactionDialog extends JDialog implements ActionListener {
                 return false;
             }
 
-            double finalAmount = (type.equals("Paymet")) ? -amount : amount;
+            double finalAmount = (type.equals("Payment")) ? -amount : amount;
 
             Payee payee = findOrCreatePayee(payeeField.getText());
             Category category = findOrCreateCategory(categoryField.getText());
