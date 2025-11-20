@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 // dialog window for displaying text-based reports (Category or Monthly)
@@ -34,6 +35,7 @@ public class ReportDialog extends JDialog {
         setLocationRelativeTo(parent);
     }
 
+    @ExcludeFromJacocoGeneratedReport
     private class CloseButtonListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {

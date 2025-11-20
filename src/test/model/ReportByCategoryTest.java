@@ -116,6 +116,50 @@ public class ReportByCategoryTest {
     }
 
     @Test
+    void testGenerateReportExcludesByMonth() {
+        Account account = new Account("Month Excl");
+        Category cat = new Category("Test");
+
+        LocalDate wrongMonthDate = LocalDate.of(year, 2,1);
+        account.addTransaction(new Transaction(wrongMonthDate, -1.00, payee, cat, "Feb 2025"));
+
+        testReport.generateReport(account, month, year);
+
+        assertTrue(testReport.getCategorySpends().isEmpty());
+    }
+
+    @Test
+    void testGenerateReportExcludesByYear() {
+        Account account = new Account("Month Excl");
+        Category cat = new Category("Test");
+
+        LocalDate wrongYearDate = LocalDate.of(2024, month,1);
+        account.addTransaction(new Transaction(wrongYearDate, -1.00, payee, cat, "Jan 2024"));
+
+        testReport.generateReport(account, month, year);
+
+        assertTrue(testReport.getCategorySpends().isEmpty());
+    }
+
+    @Test
+    void testGenerateReportDateExclusions() {
+        Account account = new Account("Exclusion Check");
+        Category cat = new Category("Test");
+
+        LocalDate wrongMonthDate = LocalDate.of(year,2,1);
+        account.addTransaction(new Transaction(wrongMonthDate, -1.00, payee, cat, "Feb 2025"));
+
+        LocalDate wrongYearDate = LocalDate.of(2024, month,1);
+        account.addTransaction(new Transaction(wrongYearDate, -1.00, payee, cat, "Jan 2024"));
+
+        testReport.generateReport(account, month, year);
+        
+        assertTrue(testReport.getCategorySpends().isEmpty());
+
+
+    }
+
+    @Test
     void testGenerateReportCorrectMonthAndYear() {
         testReport.generateReport(testAccount, month, year);
 
