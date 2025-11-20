@@ -151,7 +151,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
         }
     }
 
-    // EFFECTS: handles all report and display commands (SHOW_ALL, MONTHLY_REPORT, CATEGORY_REPORT)
+    // EFFECTS: handles all report and display commands (SHOW_ALL, MONTHLY_REPORT,
+    // CATEGORY_REPORT)
     private void handleReportCommands(String command) {
         if (command.equals("SHOW_ALL")) {
             showAllTransactions();
@@ -255,23 +256,29 @@ public class FinflowGUI extends JFrame implements ActionListener {
         sb.append("--------------------------------------------------\n");
 
         for (model.MonthSpend ms : report.getMonthSpends()) {
-            if (ms.getTotal() < 0) {
-                int monthNumber = ms.getMonth();
-
-                String monthName = java.time.Month.of(monthNumber).toString();
-
-                String formattedMonth = String.format("%s (%d)",
-                        monthName.substring(0, 1) + monthName.substring(1).toLowerCase(),
-                        monthNumber);
-
-                sb.append(String.format("%-10d %-20s $%14.2f\n",
-                        ms.getYear(),
-                        formattedMonth,
-                        -ms.getTotal()));
-            }
+            appendMonthlySpendingLine(sb, ms);
         }
 
         new ReportDialog(this, "Monthly Spending Report", sb.toString()).setVisible(true);
+    }
+
+    // MODIFIES: sb
+    // EFFECTS: formats single MonthSpend entry and appends it to StringBuilder
+    private void appendMonthlySpendingLine(StringBuilder sb, model.MonthSpend ms) {
+        if (ms.getTotal() < 0) {
+            int monthNumber = ms.getMonth();
+
+            String monthName = java.time.Month.of(monthNumber).toString();
+
+            String formattedMonth = String.format("%s (%d)",
+                    monthName.substring(0, 1) + monthName.substring(1).toLowerCase(),
+                    monthNumber);
+
+            sb.append(String.format("%-10d %-20s $%14.2f\n",
+                    ms.getYear(),
+                    formattedMonth,
+                    -ms.getTotal()));
+        }
     }
 
     // EFFECTS: prompts for month/year, generates category report for that period,
