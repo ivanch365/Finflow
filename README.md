@@ -47,11 +47,11 @@ Clicking the **"Actions"** menu item, then selecting **"Add new transaction"**. 
 
 - You can **filter transactions** and **display transactions within the specific time period** by:
 
-Clicking the **"Actions"** menu item, then selecting **"Filter transactions by date"**. Enter the start and end dates (YYYY-MM-DD) to see a subset of transactions.
+Clicking the **"Actions"** menu item, then selecting **"Filter transactions by date"**. Enter the start and end dates in the format (YYYY-MM-DD) to see a subset of transactions.
 
 - You can **view transactions by category pie chart** by:
 
-Looking at the **Pie Chart** located in the **right panel** of the main window, titled **"Spending Distribution by Category"**. It updates automatically when transactions are added or loaded, showing the proportion of your expenses by category.
+Looking at the **Pie Chart** located in the **right panel** of the main window, titled **"Spending Distribution by Category"**. When transactions are added or loaded, the pie chart updates automatically, showing the proportion of expenses by category.
 
 - You can **save the state of my application** by:
 
@@ -59,7 +59,7 @@ Clicking the **"File"** menu item, then selecting **"Save state"**.
 
 - You can **reload the state of my application** by:
 
-Clicking the **"File"** menu item, then selecting **"Load state"**. Alternatively, a window will offer the option to load data when the application is first launched.
+Clicking the **"File"** menu item, then selecting **"Load state"**. Apart from that, a window will offer the option to load data when the application is launched.
 
 - You can see the **Monthly Spending Report** by clicking **"Actions"** in the menu bar, and then selecting **Monthly Spending Report**. A new window will appear. You can see how much you spent each month.
 
