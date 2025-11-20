@@ -9,6 +9,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+// panel that displayes all transactions (X's) of the currently selected account (Y)
+// allows to remove specific transaction
 public class TransactionPanel extends JPanel implements ActionListener {
     private FinflowGUI gui;
     private DefaultListModel<Transaction> listModel;
