@@ -11,6 +11,8 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
+// dialog window for filtering transactions based on specified date range
+// display subset of X's
 public class FilterDialog extends JDialog implements ActionListener {
     private FinflowGUI gui;
     private JTextField startDateField;
