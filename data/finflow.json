@@ -1,69 +1,61 @@
 {
     "payees": [
-        {"name": "Google"},
-        {"name": "BP"},
+        {"name": "Employer"},
         {"name": "SaveOnFoods"},
-        {"name": "Someone"},
-        {"name": "awdawd"}
+        {"name": "Landlord"},
+        {"name": ""}
     ],
     "accounts": [
         {
             "name": "Main account",
+            "transactions": []
+        },
+        {
+            "name": "Test",
             "transactions": [
                 {
                     "date": "2025-11-20",
-                    "payeeName": "Google",
+                    "payeeName": "Employer",
                     "amount": 10000,
-                    "comment": "salary",
+                    "comment": "",
                     "categoryName": "Salary"
                 },
                 {
-                    "date": "2025-11-20",
-                    "payeeName": "BP",
-                    "amount": -100,
-                    "comment": "",
-                    "categoryName": "Gas"
-                },
-                {
-                    "date": "2025-11-20",
+                    "date": "2025-08-20",
                     "payeeName": "SaveOnFoods",
-                    "amount": -400,
+                    "amount": -200,
                     "comment": "",
                     "categoryName": "Groceries"
                 },
                 {
-                    "date": "2025-11-20",
-                    "payeeName": "Someone",
-                    "amount": -500,
+                    "date": "2025-11-15",
+                    "payeeName": "Landlord",
+                    "amount": -2500,
                     "comment": "",
-                    "categoryName": "Miscellaneous"
+                    "categoryName": "Rent"
                 },
                 {
-                    "date": "2025-11-18",
-                    "payeeName": "awdawd",
-                    "amount": -100,
-                    "comment": "awdawd",
-                    "categoryName": "awdawd"
+                    "date": "2025-11-20",
+                    "payeeName": "",
+                    "amount": -200,
+                    "comment": "",
+                    "categoryName": "Entertainment"
+                },
+                {
+                    "date": "2025-07-22",
+                    "payeeName": "",
+                    "amount": -1000,
+                    "comment": "",
+                    "categoryName": "Electronics"
                 }
             ]
-        },
-        {
-            "name": "Test",
-            "transactions": []
-        },
-        {
-            "name": "Main account",
-            "transactions": []
         }
     ],
     "categories": [
         {"name": "Groceries"},
         {"name": "Rent"},
         {"name": "Salary"},
-        {"name": "Gas"},
-        {"name": "Miscellaneous"},
-        {"name": "Groceries"},
-        {"name": "Rent"},
-        {"name": "awdawd"}
+        {"name": "Entertainment"},
+        {"name": "Electronics"}
     ]
 }
