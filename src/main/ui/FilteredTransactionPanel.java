@@ -21,7 +21,7 @@ public class FilteredTransactionPanel extends JFrame implements ActionListener {
         this.filteredTransactions = transactions;
 
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setSize(500,400);
+        setSize(500, 400);
         setLayout(new BorderLayout());
 
         setupList();
@@ -35,8 +35,8 @@ public class FilteredTransactionPanel extends JFrame implements ActionListener {
     private void setupList() {
         DefaultListModel<Transaction> listModel = new DefaultListModel<>();
         if (filteredTransactions.isEmpty()) {
-            listModel.addElement(new Transaction(LocalDate.now(), 0, 
-            new model.Payee("N/A"), new model.Category("N/A"), "No transactions found in this range."));
+            listModel.addElement(new Transaction(LocalDate.now(), 0,
+                    new model.Payee("N/A"), new model.Category("N/A"), "No transactions found in this range."));
         } else {
             for (Transaction t : filteredTransactions) {
                 listModel.addElement(t);
@@ -57,8 +57,9 @@ public class FilteredTransactionPanel extends JFrame implements ActionListener {
     }
 
     // MODIFIES: gui.transactionPanel
-    // EFFECTS: resets main transaction panel to display all transactions for current account
-    //          closes this window
+    // EFFECTS: resets main transaction panel to display all transactions for
+    // current account
+    // closes this window
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("RESET")) {
@@ -66,6 +67,5 @@ public class FilteredTransactionPanel extends JFrame implements ActionListener {
             dispose();
         }
     }
-
 
 }

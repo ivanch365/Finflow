@@ -20,7 +20,7 @@ public class ChartPanel extends JPanel {
     private FinflowGUI gui;
     private int PIE_DIAMETER = 300;
     private List<Color> COLORS = List.of(Color.BLUE, Color.RED, Color.GREEN, Color.ORANGE,
-    Color.MAGENTA, Color.CYAN, Color.PINK);
+            Color.MAGENTA, Color.CYAN, Color.PINK);
 
     // EFFECTS: constructs ChartPanel and links it to main GUI
     public ChartPanel(FinflowGUI gui) {
@@ -54,37 +54,37 @@ public class ChartPanel extends JPanel {
             drawMessage(g, "No spending transactions found for chart.");
             return;
         }
-            drawPieChart(g, reportData);
-            drawLegend(g, reportData);
+        drawPieChart(g, reportData);
+        drawLegend(g, reportData);
     }
 
-        // EFFECTS: aggregates transaction amounts by category
-        //          only considers expenses (negative amounts)
-        //          returns a list of CategorySpend objects with positive total amounts
-        private List<CategorySpend> generateSpendingReport(List<Transaction> transactions) {
-            Map<Category, Double> categoryTotals = new HashMap<>();
-            double totalSpending = 0;
+    // EFFECTS: aggregates transaction amounts by category
+    // only considers expenses (negative amounts)
+    // returns a list of CategorySpend objects with positive total amounts
+    private List<CategorySpend> generateSpendingReport(List<Transaction> transactions) {
+        Map<Category, Double> categoryTotals = new HashMap<>();
+        double totalSpending = 0;
 
-            for (Transaction t : transactions) {
-                if (t.getAmount() < 0) {
-                    Category cat = t.getCategory();
-                    double expense = -t.getAmount();
-                    categoryTotals.put(cat, categoryTotals.getOrDefault(cat, 0.0) + expense);
-                    totalSpending += expense;
-                }
+        for (Transaction t : transactions) {
+            if (t.getAmount() < 0) {
+                Category cat = t.getCategory();
+                double expense = -t.getAmount();
+                categoryTotals.put(cat, categoryTotals.getOrDefault(cat, 0.0) + expense);
+                totalSpending += expense;
             }
+        }
 
-            if (totalSpending <= 0) {
-                return new ArrayList<>();
-            }
+        if (totalSpending <= 0) {
+            return new ArrayList<>();
+        }
 
-            List<CategorySpend> report = new ArrayList<>();
-            for (Map.Entry<Category, Double> entry : categoryTotals.entrySet()) {
-                if (entry.getValue() > 0) {
-                    report.add(new CategorySpend(entry.getKey(), entry.getValue()));
-                }
+        List<CategorySpend> report = new ArrayList<>();
+        for (Map.Entry<Category, Double> entry : categoryTotals.entrySet()) {
+            if (entry.getValue() > 0) {
+                report.add(new CategorySpend(entry.getKey(), entry.getValue()));
             }
-            return report;
+        }
+        return report;
     }
 
     // MODIFIES: g
@@ -112,7 +112,8 @@ public class ChartPanel extends JPanel {
     }
 
     // MODIFIES: g
-    // EFFECTS: draws a legend next to chart showing color, category name, and percentage
+    // EFFECTS: draws a legend next to chart showing color, category name, and
+    // percentage
     private void drawLegend(Graphics g, List<CategorySpend> reportData) {
         int xStart = (getWidth() / 2) + PIE_DIAMETER / 2 + 20;
         int yStart = 50;
@@ -135,7 +136,8 @@ public class ChartPanel extends JPanel {
             g.setColor(color);
             g.fillRect(xStart, yStart + lineHeight * (i + 1) - 10, 10, 10);
             g.setColor(Color.BLACK);
-            g.drawString(String.format("%s (%.1f%%)", cs.getCategory().getName(), percentage), xStart + 15, yStart + lineHeight * (i +1));
+            g.drawString(String.format("%s (%.1f%%)", cs.getCategory().getName(), percentage), xStart + 15,
+                    yStart + lineHeight * (i + 1));
         }
     }
 

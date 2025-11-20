@@ -23,7 +23,7 @@ public class FilterDialog extends JDialog implements ActionListener {
     public FilterDialog(FinflowGUI gui) {
         super(gui, "Filter transactions by Date", true);
         this.gui = gui;
-        setLayout(new GridLayout(3,2,10,10));
+        setLayout(new GridLayout(3, 2, 10, 10));
 
         add(new JLabel("Start date (YYYY-MM-DD):"));
         startDateField = new JTextField();
@@ -46,7 +46,7 @@ public class FilterDialog extends JDialog implements ActionListener {
     // REQUIRES: data fields in YYYY-MM-DD format
     // MODIFIES: gui.transactionPanel
     // EFFECTS: parses date inputs, filters current account's transactions,
-    //          updates transaction panel to show only filtered list, and closes dialog
+    // updates transaction panel to show only filtered list, and closes dialog
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("FILTER")) {
@@ -55,7 +55,8 @@ public class FilterDialog extends JDialog implements ActionListener {
                 LocalDate endDate = LocalDate.parse(endDateField.getText().trim());
 
                 if (startDate.isAfter(endDate)) {
-                    JOptionPane.showMessageDialog(this, "Start date cannot be after End date.", "Input error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "Start date cannot be after End date.", "Input error",
+                            JOptionPane.ERROR_MESSAGE);
                     return;
                 }
 
@@ -66,13 +67,14 @@ public class FilterDialog extends JDialog implements ActionListener {
                 dispose();
 
             } catch (DateTimeParseException ex) {
-                JOptionPane.showMessageDialog(this, "Invalid date format. Use YYYY-MM-DD.", "Input error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Invalid date format. Use YYYY-MM-DD.", "Input error",
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }
 
     // EFFECTS: filters current account's transactions to include only those
-    //          whose date is between or equal to startDate and endDate
+    // whose date is between or equal to startDate and endDate
     private List<Transaction> filterTransactions(LocalDate startDate, LocalDate endDate) {
         List<Transaction> allTransactions = gui.getCurrentAccount().getTransactions();
         List<Transaction> filtered = new ArrayList<>();
@@ -84,7 +86,5 @@ public class FilterDialog extends JDialog implements ActionListener {
         }
         return filtered;
     }
-
-
 
 }

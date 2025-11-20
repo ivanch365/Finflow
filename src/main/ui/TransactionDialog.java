@@ -28,7 +28,7 @@ public class TransactionDialog extends JDialog implements ActionListener {
     public TransactionDialog(FinflowGUI gui) {
         super(gui, "Add new transaction", true);
         this.gui = gui;
-        setLayout(new GridLayout(8, 2, 10,10));
+        setLayout(new GridLayout(8, 2, 10, 10));
         setupFields();
         addButton = new JButton("Add transaction");
         addButton.setActionCommand("ADD");
@@ -48,7 +48,7 @@ public class TransactionDialog extends JDialog implements ActionListener {
         add(amountField);
 
         add(new JLabel("Type:"));
-        typeCombo = new JComboBox<>(new String[]{"Deposit", "Payment"});
+        typeCombo = new JComboBox<>(new String[] { "Deposit", "Payment" });
         add(typeCombo);
 
         add(new JLabel("Date (YYYY-MM-DD, today for empty):"));
@@ -72,7 +72,7 @@ public class TransactionDialog extends JDialog implements ActionListener {
     // REQUIRES: fields contain valid, non-empty data
     // MODIFIES: gui.currentAccount, gui.finflow
     // EFFECTS: parses input fields, creates new Payee/Category if necessary,
-    //          adds transaction to the current account
+    // adds transaction to the current account
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("ADD")) {
@@ -84,7 +84,7 @@ public class TransactionDialog extends JDialog implements ActionListener {
 
     // MODIFIES: gui.currentAccount, gui.finflow
     // EFFECTS: validates all inputs, creates transaction, adds it to model,
-    //          updates GUI. returns true on success, false otherwise
+    // updates GUI. returns true on success, false otherwise
     private boolean processAndAddTransaction() {
         try {
             double amount = Double.parseDouble(amountField.getText());
@@ -92,7 +92,8 @@ public class TransactionDialog extends JDialog implements ActionListener {
             LocalDate date = parseDate(dateField.getText());
 
             if (amount <= 0) {
-                JOptionPane.showMessageDialog(this, "Amount must be positive.", "Input error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Amount must be positive.", "Input error",
+                        JOptionPane.ERROR_MESSAGE);
                 return false;
             }
 
@@ -106,23 +107,26 @@ public class TransactionDialog extends JDialog implements ActionListener {
 
             if (gui.getCurrentAccount().addTransaction(transaction)) {
                 gui.updateStatus();
-                JOptionPane.showMessageDialog(this, "Transaction added successfully", "Success", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Transaction added successfully", "Success",
+                        JOptionPane.INFORMATION_MESSAGE);
                 return true;
             } else {
-                JOptionPane.showMessageDialog(this, "Transaction declines: Insufficient funds.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Transaction declines: Insufficient funds.", "Error",
+                        JOptionPane.ERROR_MESSAGE);
                 return false;
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Invalid amount format.", "Input error", JOptionPane.ERROR_MESSAGE);
             return false;
         } catch (DateTimeParseException e) {
-            JOptionPane.showMessageDialog(this, "Invalid date format: Use YYYY-MM-DD.", "Input error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Invalid date format: Use YYYY-MM-DD.", "Input error",
+                    JOptionPane.ERROR_MESSAGE);
             return false;
         }
     }
 
     // EFFECTS: parses date string
-    //          if empty or invalid, returns today's date
+    // if empty or invalid, returns today's date
     private LocalDate parseDate(String dateStr) throws DateTimeParseException {
         if (dateStr == null || dateStr.trim().isEmpty()) {
             return LocalDate.now();

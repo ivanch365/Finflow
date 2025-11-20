@@ -62,7 +62,7 @@ public class TransactionPanel extends JPanel implements ActionListener {
     // REQUIRES: transaction selected in list
     // MODIFIES: gui.currentAccount
     // EFFECTS: removes selected transaction from current account's list
-    //          and updates GUI status
+    // and updates GUI status
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("REMOVE_TRANSACTION")) {
@@ -70,9 +70,11 @@ public class TransactionPanel extends JPanel implements ActionListener {
             if (selectedTransaction != null && gui.getCurrentAccount() != null) {
                 gui.getCurrentAccount().deleteTransaction(selectedTransaction);
                 gui.updateStatus();
-                JOptionPane.showMessageDialog(this, "Transaction removed successfully", "Success", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Transaction removed successfully", "Success",
+                        JOptionPane.INFORMATION_MESSAGE);
             } else {
-                JOptionPane.showMessageDialog(this, "Please select transaction to remove.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Please select transaction to remove.", "Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }

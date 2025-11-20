@@ -57,11 +57,11 @@ public class FinflowGUI extends JFrame implements ActionListener {
         createMenuBar();
 
         balanceLabel = new JLabel("Status: No account selected");
-        balanceLabel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+        balanceLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         balanceLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
         add(balanceLabel, BorderLayout.NORTH);
 
-        mainContentPanel = new JPanel(new GridLayout(1,2));
+        mainContentPanel = new JPanel(new GridLayout(1, 2));
         transactionPanel = new TransactionPanel(this);
         chartPanel = new ChartPanel(this);
 
@@ -76,7 +76,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: this
-    // EFFECTS: creates and sets up the menu bar with file, account, and actions menus
+    // EFFECTS: creates and sets up the menu bar with file, account, and actions
+    // menus
     private void createMenuBar() {
         JMenuBar menuBar = new JMenuBar();
         JMenu fileMenu = new JMenu("File");
@@ -102,7 +103,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: menu
-    // EFFECTS: creates a JMenuItem, adds it to the menu, sets its action command, registers this as its listener
+    // EFFECTS: creates a JMenuItem, adds it to the menu, sets its action command,
+    // registers this as its listener
     private JMenuItem createMenuItem(JMenu menu, String label, String command) {
         JMenuItem item = new JMenuItem(label);
         item.setActionCommand(command);
@@ -112,7 +114,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: this
-    // EFFECTS: initializes initial account and categories to ensure functional state for new users
+    // EFFECTS: initializes initial account and categories to ensure functional
+    // state for new users
     private void initializeActions() {
         finflow.addAccount(new Account("Main account"));
         currentAccount = finflow.getAccounts().get(0);
@@ -168,7 +171,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
         this.currentAccount = account;
     }
 
-    // EFFECTS: returns list of all transactions for current account or empty list if none selected
+    // EFFECTS: returns list of all transactions for current account or empty list
+    // if none selected
     public List<Transaction> getCurrentTransactions() {
         return currentAccount != null ? currentAccount.getTransactions() : java.util.Collections.emptyList();
     }
@@ -184,13 +188,13 @@ public class FinflowGUI extends JFrame implements ActionListener {
     }
 
     // EFFECTS: shows an error dialog if no account is selected
-    //          returns true if account is selected, false otherwise
+    // returns true if account is selected, false otherwise
     private boolean checkAccountSelected() {
         if (currentAccount == null) {
-            JOptionPane.showMessageDialog(this, 
-            "Please select an account first.",
-            "No account selected",
-            JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    "Please select an account first.",
+                    "No account selected",
+                    JOptionPane.WARNING_MESSAGE);
             return false;
         }
         return true;
@@ -206,10 +210,10 @@ public class FinflowGUI extends JFrame implements ActionListener {
         transactionPanel.updateTransactionList(filteredList);
 
         balanceLabel.setText(String.format("Current account: %s | Balance: $%.2f (Filtered: %s to %s)",
-        currentAccount.getName(),
-        currentAccount.balance(),
-        start.toString(),
-        end.toString()));
+                currentAccount.getName(),
+                currentAccount.balance(),
+                start.toString(),
+                end.toString()));
     }
 
     // MODIFIES: this, transactionPanel
@@ -220,7 +224,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
         }
     }
 
-    // EFFECTS: generates monthly spending report, formats it as string, displays it in dialog
+    // EFFECTS: generates monthly spending report, formats it as string, displays it
+    // in dialog
     private void showMonthlyReportDialog() {
         if (!checkAccountSelected()) {
             return;
@@ -230,7 +235,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
         report.generateReport(currentAccount);
 
         if (report.getMonthSpends().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "No spending transactions found for a monthly report.", "Report unavailable", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "No spending transactions found for a monthly report.",
+                    "Report unavailable", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
 
@@ -243,25 +249,26 @@ public class FinflowGUI extends JFrame implements ActionListener {
 
         for (model.MonthSpend ms : report.getMonthSpends()) {
             if (ms.getTotal() < 0) {
-               int monthNumber = ms.getMonth();
+                int monthNumber = ms.getMonth();
 
-               String monthName = java.time.Month.of(monthNumber).toString();
+                String monthName = java.time.Month.of(monthNumber).toString();
 
-               String formattedMonth = String.format("%s (%d)",
-               monthName.substring(0,1) + monthName.substring(1).toLowerCase(),
-               monthNumber);
+                String formattedMonth = String.format("%s (%d)",
+                        monthName.substring(0, 1) + monthName.substring(1).toLowerCase(),
+                        monthNumber);
 
-               sb.append(String.format("%-10d %-20s $%14.2f\n",
-               ms.getYear(),
-               formattedMonth,
-               -ms.getTotal()));
+                sb.append(String.format("%-10d %-20s $%14.2f\n",
+                        ms.getYear(),
+                        formattedMonth,
+                        -ms.getTotal()));
             }
         }
 
         new ReportDialog(this, "Monthly Spending Report", sb.toString()).setVisible(true);
     }
 
-    // EFFECTS: prompts for month/year, generates category report for that period, formats and displays it
+    // EFFECTS: prompts for month/year, generates category report for that period,
+    // formats and displays it
     private void showCategoryReportDialog() {
         if (!checkAccountSelected()) {
             return;
@@ -281,7 +288,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
             int year = Integer.parseInt(yearStr);
 
             if (month < 1 || month > 12) {
-                JOptionPane.showMessageDialog(this, "Month must be between 1 and 12.", "Input error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Month must be between 1 and 12.", "Input error",
+                        JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -291,7 +299,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
             displayCategoryReportResults(report, month, year);
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Invalid month or year input.", "Input error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Invalid month or year input.", "Input error",
+                    JOptionPane.ERROR_MESSAGE);
 
         }
     }
@@ -299,7 +308,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
     // EFFECTS: formats and displays category report results in dialog
     private void displayCategoryReportResults(model.ReportByCategory report, int month, int year) {
         if (report.getCategorySpends().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "No spending data available for that period.", "Report unavailable", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "No spending data available for that period.", "Report unavailable",
+                    JOptionPane.INFORMATION_MESSAGE);
             return;
         }
 
@@ -313,21 +323,20 @@ public class FinflowGUI extends JFrame implements ActionListener {
         for (model.CategorySpend cs : report.getCategorySpends()) {
             if (cs.getTotal() < 0) {
                 sb.append(String.format("%-30s $%14.2f\n",
-                cs.getCategory().getName(),
-                -cs.getTotal()));
+                        cs.getCategory().getName(),
+                        -cs.getTotal()));
             }
         }
 
         new ReportDialog(this, "Category Spending Report", sb.toString()).setVisible(true);
     }
 
-
     // MODIFIES: this
     // EFFECTS: updates balance label, transaction list, and chart display
     public void updateStatus() {
         if (currentAccount != null) {
             balanceLabel.setText(String.format("Current Account: %s | Balance: $%.2f",
-            currentAccount.getName(), currentAccount.balance()));
+                    currentAccount.getName(), currentAccount.balance()));
             transactionPanel.updateTransactionList(currentAccount.getTransactions());
             chartPanel.repaint();
         } else {
@@ -340,7 +349,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
     // MODIFIES: Account list
     // EFFECTS: prompts user for new account name and adds it to Finflow
     private void addAccountDialog() {
-        String name = JOptionPane.showInputDialog(this, "Enter new account name:", "Add account", JOptionPane.PLAIN_MESSAGE);
+        String name = JOptionPane.showInputDialog(this, "Enter new account name:", "Add account",
+                JOptionPane.PLAIN_MESSAGE);
         if (name != null && !name.trim().isEmpty()) {
             Account existing = null;
             for (Account a : finflow.getAccounts()) {
@@ -353,15 +363,17 @@ public class FinflowGUI extends JFrame implements ActionListener {
             if (existing == null) {
                 Account newAccount = new Account(name.trim());
                 finflow.addAccount(newAccount);
-                JOptionPane.showMessageDialog(this, "Account '" + name.trim() + "' added.", "Success", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Account '" + name.trim() + "' added.", "Success",
+                        JOptionPane.INFORMATION_MESSAGE);
                 if (currentAccount == null) {
                     currentAccount = newAccount;
                 }
                 updateStatus();
             } else {
-                JOptionPane.showMessageDialog(this, "Account '" + name.trim() + "' already exists.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Account '" + name.trim() + "' already exists.", "Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
-        } 
+        }
     }
 
     // MODIFIES: currentAccount
@@ -369,39 +381,44 @@ public class FinflowGUI extends JFrame implements ActionListener {
     private void selectAccountDialog() {
         List<Account> accounts = finflow.getAccounts();
         if (accounts.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "No accounts available. Please add one first.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "No accounts available. Please add one first.", "Error",
+                    JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         Account[] accountArray = accounts.toArray(new Account[0]);
 
         Account selected = (Account) JOptionPane.showInputDialog(this,
-        "Select account:",
-        "Select account",
-        JOptionPane.PLAIN_MESSAGE,
-        null,
-        accountArray,
-        currentAccount != null ? currentAccount : accountArray[0]);
+                "Select account:",
+                "Select account",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                accountArray,
+                currentAccount != null ? currentAccount : accountArray[0]);
 
         if (selected != null) {
             currentAccount = selected;
             updateStatus();
-            JOptionPane.showMessageDialog(this, "Account '" + selected.getName() + "' selected.", "Success", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Account '" + selected.getName() + "' selected.", "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
 
         }
     }
 
     // MODIFES: JSON_STORE file
-    // EFFECTS: saves current Finflow state to file, displaying a success or error message;
+    // EFFECTS: saves current Finflow state to file, displaying a success or error
+    // message;
     private void saveFinflow() {
         JsonWriter writer = new JsonWriter(JSON_STORE);
         try {
             writer.open();
             writer.write(finflow);
             writer.close();
-            JOptionPane.showMessageDialog(this, "Successfully saved state to " + JSON_STORE, "Save successful", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Successfully saved state to " + JSON_STORE, "Save successful",
+                    JOptionPane.INFORMATION_MESSAGE);
         } catch (FileNotFoundException e) {
-            JOptionPane.showMessageDialog(this, "Error: unable to write to file " + JSON_STORE, "Save error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Error: unable to write to file " + JSON_STORE, "Save error",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -413,9 +430,12 @@ public class FinflowGUI extends JFrame implements ActionListener {
             finflow = reader.read();
             currentAccount = finflow.getAccounts().isEmpty() ? null : finflow.getAccounts().get(0);
             updateStatus();
-            JOptionPane.showMessageDialog(this, "Successfullt loaded state from " + JSON_STORE, "Load successful", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Successfullt loaded state from " + JSON_STORE, "Load successful",
+                    JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Error: unable to read from file " + JSON_STORE + ". Starting with current data.", "Load error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    "Error: unable to read from file " + JSON_STORE + ". Starting with current data.", "Load error",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -423,9 +443,9 @@ public class FinflowGUI extends JFrame implements ActionListener {
     // EFFECTS: prompts user with Yes/No dialog to load data on startup
     private void promptLoadData() {
         int response = JOptionPane.showConfirmDialog(this,
-        "Would you like to load previously saved data?",
-        "Load data on startup",
-        JOptionPane.YES_NO_OPTION);
+                "Would you like to load previously saved data?",
+                "Load data on startup",
+                JOptionPane.YES_NO_OPTION);
 
         if (response == JOptionPane.YES_OPTION) {
             loadFinflow();
