@@ -15,6 +15,8 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
+// main graphical UI for Finflow application
+// manages application state Finflow model and displays panels
 public class FinflowGUI extends JFrame implements ActionListener {
     private int WIDTH = 1000;
     private int HEIGHT = 700;
