@@ -18,8 +18,8 @@ import java.util.List;
 // main graphical UI for Finflow application
 // manages application state Finflow model and displays panels
 public class FinflowGUI extends JFrame implements ActionListener {
-    private int WIDTH = 1200;
-    private int HEIGHT = 750;
+    private int WIDTH = 1400;
+    private int HEIGHT = 800;
     private String JSON_STORE = "./data/finflow.json";
     private Finflow finflow;
     private Account currentAccount;
@@ -90,6 +90,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
         addTransactionMenuItem = createMenuItem(actionMenu, "Add new transaction", "ADD_TRANSACTION");
         filterTransactionMenuItem = createMenuItem(actionMenu, "Filter transaction by date", "FILTER_TRANSACTIONS");
 
+        createMenuItem(actionMenu, "Show all transactions", "SHOW_ALL");
+
         menuBar.add(fileMenu);
         menuBar.add(accountMenu);
         menuBar.add(actionMenu);
@@ -138,6 +140,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
             if (checkAccountSelected()) {
                 new FilterDialog(this).setVisible(true);
             }
+        } else if (command.equals("SHOW_ALL")) {
+            showAllTransactions();
         }
     }
 
@@ -184,6 +188,31 @@ public class FinflowGUI extends JFrame implements ActionListener {
         }
         return true;
     }
+
+    // MODIFIES: this, transactionPanel
+    // EFFECTS: updates the TransactionPanel to display only the filtered list
+    public void displayFilteredTransactions(List<Transaction> filteredList, LocalDate start, LocalDate end) {
+        if (currentAccount == null) {
+            return;
+        }
+
+        transactionPanel.updateTransactionList(filteredList);
+
+        balanceLabel.setText(String.format("Current account: %s | Balance: $%.2f (Filtered: %s to %s)",
+        currentAccount.getName(),
+        currentAccount.balance(),
+        start.toString(),
+        end.toString()));
+    }
+
+    // MODIFIES: this, transactionPanel
+    // EFFECTS: resets TransactionPanel to show all transactions for current account
+    public void showAllTransactions() {
+        if (currentAccount != null) {
+            updateStatus();
+        }
+    }
+
 
     // MODIFIES: this
     // EFFECTS: updates balance label, transaction list, and chart display
