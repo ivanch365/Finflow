@@ -60,3 +60,7 @@ Clicking the **"File"** menu item, then selecting **"Save state"**.
 - You can reload the state of my application by:
 
 Clicking the **"File"** menu item, then selecting **"LoadsState"**. Alternatively, a window will offer the option to load data when the application is first launched.
+
+- You can see the **Monthly Spending Report** by clicking **"Actions"** in the menu bar, and then selecting **Monthly Spending Report**. A new window will appear. You can see how much you spent each month.
+
+- You can see the **Category Spending Report** by clicking **"Actions"** in the menu bar, and then selecting **Category Spending Report**. A window will appear asking for the number of month (1-12). After that, a new window will appear asking for a year. After both of that, the report will be shown. You can see how much was spent in each category. 
