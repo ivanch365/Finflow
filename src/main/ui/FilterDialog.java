@@ -3,6 +3,9 @@ package ui;
 import model.Transaction;
 
 import javax.swing.*;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -13,6 +16,7 @@ import java.util.List;
 
 // dialog window for filtering transactions based on specified date range
 // display subset of X's
+@ExcludeFromJacocoGeneratedReport
 public class FilterDialog extends JDialog implements ActionListener {
     private FinflowGUI gui;
     private JTextField startDateField;

@@ -5,6 +5,9 @@ import model.Payee;
 import model.Transaction;
 
 import javax.swing.*;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,6 +17,7 @@ import java.util.List;
 
 // dialog window for adding new transaction to the current account
 // add X to Y 
+@ExcludeFromJacocoGeneratedReport
 public class TransactionDialog extends JDialog implements ActionListener {
     private FinflowGUI gui;
     private JTextField amountField;

@@ -7,6 +7,9 @@ import model.Category;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,6 +19,7 @@ import java.util.Map;
 // panel responsible for displaying pie chart visual
 // represents spending proportions by category for account
 
+@ExcludeFromJacocoGeneratedReport
 public class ChartPanel extends JPanel {
     private FinflowGUI gui;
     private int pieDiameter = 300;

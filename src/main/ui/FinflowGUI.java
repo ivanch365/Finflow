@@ -8,6 +8,9 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 
 import javax.swing.*;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -18,6 +21,7 @@ import java.util.List;
 
 // main graphical UI for Finflow application
 // manages application state Finflow model and displays panels
+@ExcludeFromJacocoGeneratedReport
 public class FinflowGUI extends JFrame implements ActionListener {
     private int width = 1400;
     private int height = 800;
