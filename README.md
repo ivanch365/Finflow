@@ -37,9 +37,26 @@ This project is of great interest to me because I believe that it is important t
 - As a user, I want the option to load the entire state of my budget data from a file when starting the application so that I can resume where I stopped at the end of previous session.
 
 ## **Instructions for End User**
-- You can view the panel that displays the Xs that have already been added to the Y by viewing the main panel on the **left side** of the application window with the title **All Transactions**, displaying all transactions for the currently selected account.
-- You can generate the first required action related to the user story "adding multiple Xs to a Y" by adding a transaction through clicking the **Actions** menu item, then selecting **"Add New Transaction"**. A dialog window will open to enter transaction details.
-- You can generate the second required action related to the user story "adding multiple Xs to a Y" by clicking the **Actions** menu item, then selecting **"Filter Transactions by Date"**. Enter the start and end dates (YYYY-MM-DD) to see a subset of transactions.
-- You can locate my visual component by looking at the **Pie Chart** located in the **right panel** of the main window, titled **"Spending Distribution by Category"**. It updates automatically when transactions are added or loaded, showing the proportion of your expenses by category.
-- You can save the state of my application by clicking the **File** menu item, then selecting **"Save State"**.
-- You can reload the state of my application by clicking the **File** menu item, then selecting **"Load State"**. Alternatively, a window will offer the option to load data when the application is first launched.
+- You can view the panel that displays the Xs that have already been added to the Y by:
+
+Viewing the main panel on the **left side** of the application window with the title **"All Transactions"**, displaying all transactions for the currently selected account.
+
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by:
+
+Adding a transaction through clicking the **"Actions"** menu item, then selecting **"Add New Transaction"**. A dialog window will open to enter transaction details.
+
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by:
+
+Clicking the **"Actions"** menu item, then selecting **"Filter Transactions by Date"**. Enter the start and end dates (YYYY-MM-DD) to see a subset of transactions.
+
+- You can locate my visual component by:
+
+Looking at the **Pie Chart** located in the **right panel** of the main window, titled **"Spending Distribution by Category"**. It updates automatically when transactions are added or loaded, showing the proportion of your expenses by category.
+
+- You can save the state of my application by:
+
+Clicking the **"File"** menu item, then selecting **"Save State"**.
+
+- You can reload the state of my application by:
+
+Clicking the **"File"** menu item, then selecting **"Load State"**. Alternatively, a window will offer the option to load data when the application is first launched.
