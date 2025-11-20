@@ -45,11 +45,11 @@ Viewing the main panel on the **left side** of the application window with the t
 
 Clicking the **"Actions"** menu item, then selecting **"Add new transaction"**. A dialog window will open to enter transaction details.
 
-- You can filter transactions and diplay transactions within the specific time period by:
+- You can filter transactions and display transactions within the specific time period by:
 
 Clicking the **"Actions"** menu item, then selecting **"Filter transactions by date"**. Enter the start and end dates (YYYY-MM-DD) to see a subset of transactions.
 
-- You can view visual pie chart by:
+- You can view transactions by category pie chart by:
 
 Looking at the **Pie Chart** located in the **right panel** of the main window, titled **"Spending Distribution by Category"**. It updates automatically when transactions are added or loaded, showing the proportion of your expenses by category.
 
