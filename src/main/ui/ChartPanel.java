@@ -18,8 +18,8 @@ import java.util.Map;
 
 public class ChartPanel extends JPanel {
     private FinflowGUI gui;
-    private int PIE_DIAMETER = 300;
-    private List<Color> COLORS = List.of(Color.BLUE, Color.RED, Color.GREEN, Color.ORANGE,
+    private int pieDiameter = 300;
+    private List<Color> colors = List.of(Color.BLUE, Color.RED, Color.GREEN, Color.ORANGE,
             Color.MAGENTA, Color.CYAN, Color.PINK);
 
     // EFFECTS: constructs ChartPanel and links it to main GUI
@@ -93,8 +93,8 @@ public class ChartPanel extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        int x = (getWidth() - PIE_DIAMETER) / 2;
-        int y = (getHeight() - PIE_DIAMETER) / 2;
+        int x = (getWidth() - pieDiameter) / 2;
+        int y = (getHeight() - pieDiameter) / 2;
         int startAngle = 0;
         double totalSpending = reportData.stream().mapToDouble(CategorySpend::getTotal).sum();
 
@@ -103,9 +103,9 @@ public class ChartPanel extends JPanel {
             double percentage = cs.getTotal() / totalSpending;
             int arcAngle = (int) Math.round(percentage * 360);
 
-            Color color = COLORS.get(i % COLORS.size());
+            Color color = colors.get(i % colors.size());
             g2d.setColor(color);
-            g2d.fillArc(x, y, PIE_DIAMETER, PIE_DIAMETER, startAngle, arcAngle);
+            g2d.fillArc(x, y, pieDiameter, pieDiameter, startAngle, arcAngle);
 
             startAngle += arcAngle;
         }
@@ -115,8 +115,8 @@ public class ChartPanel extends JPanel {
     // EFFECTS: draws a legend next to chart showing color, category name, and
     // percentage
     private void drawLegend(Graphics g, List<CategorySpend> reportData) {
-        int xStart = (getWidth() / 2) + PIE_DIAMETER / 2 + 20;
-        int yStart = 50;
+        int xstart = (getWidth() / 2) + pieDiameter / 2 + 20;
+        int ystart = 50;
         int lineHeight = 20;
         double totalSpending = reportData.stream().mapToDouble(CategorySpend::getTotal).sum();
 
@@ -126,18 +126,18 @@ public class ChartPanel extends JPanel {
         g2d.setFont(boldFont);
 
         g.setColor(Color.BLACK);
-        g.drawString("Category Legend:", xStart, yStart);
+        g.drawString("Category Legend:", xstart, ystart);
 
         for (int i = 0; i < reportData.size(); i++) {
             CategorySpend cs = reportData.get(i);
-            Color color = COLORS.get(i % COLORS.size());
+            Color color = colors.get(i % colors.size());
             double percentage = (cs.getTotal() / totalSpending) * 100;
 
             g.setColor(color);
-            g.fillRect(xStart, yStart + lineHeight * (i + 1) - 10, 10, 10);
+            g.fillRect(xstart, ystart + lineHeight * (i + 1) - 10, 10, 10);
             g.setColor(Color.BLACK);
-            g.drawString(String.format("%s (%.1f%%)", cs.getCategory().getName(), percentage), xStart + 15,
-                    yStart + lineHeight * (i + 1));
+            g.drawString(String.format("%s (%.1f%%)", cs.getCategory().getName(), percentage), xstart + 15,
+                    ystart + lineHeight * (i + 1));
         }
     }
 
