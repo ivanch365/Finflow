@@ -19,6 +19,11 @@ public class ReportByMonth {
         monthSpends.clear();
 
         for (Transaction t : account.getTransactions()) {
+
+            if (t.getAmount() >= 0) {
+                continue;
+            }
+            
             MonthSpend existing = null;
             for (MonthSpend ms : monthSpends) {
                 if (ms.getMonth() == t.getMonth() && ms.getYear() == t.getYear()) {
