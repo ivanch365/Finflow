@@ -288,13 +288,31 @@ public class FinflowGUI extends JFrame implements ActionListener {
             return;
         }
 
-        String monthStr = JOptionPane.showInputDialog(this, "Enter month (1-12):");
-        if (monthStr == null) {
+        int[] period = promptForReportPeriod();
+        if (period == null) {
             return;
         }
+
+        int month = period[0];
+        int year = period[1];
+
+        model.ReportByCategory report = new model.ReportByCategory();
+        report.generateReport(currentAccount, month, year);
+
+        displayCategoryReportResults(report, month, year);
+    }
+
+    // EFFECTS: prompts user for valid month and year
+    // returns array {month, year} if valid or null otherwise
+    private int[] promptForReportPeriod() {
+        String monthStr = JOptionPane.showInputDialog(this, "Enter month (1-12):");
+        if (monthStr == null) {
+            return null;
+        }
+
         String yearStr = JOptionPane.showInputDialog(this, "Enter year (ex: 2025):");
         if (yearStr == null) {
-            return;
+            return null;
         }
 
         try {
@@ -304,18 +322,13 @@ public class FinflowGUI extends JFrame implements ActionListener {
             if (month < 1 || month > 12) {
                 JOptionPane.showMessageDialog(this, "Month must be between 1 and 12.", "Input error",
                         JOptionPane.ERROR_MESSAGE);
-                return;
+                return null;
             }
-
-            model.ReportByCategory report = new model.ReportByCategory();
-            report.generateReport(currentAccount, month, year);
-
-            displayCategoryReportResults(report, month, year);
-
+            return new int[] { month, year };
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Invalid month or year input.", "Input error",
+            JOptionPane.showMessageDialog(this, "Invalid month or year input.", "Input error.",
                     JOptionPane.ERROR_MESSAGE);
-
+            return null;
         }
     }
 
