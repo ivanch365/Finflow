@@ -87,24 +87,12 @@ public class TransactionDialog extends JDialog implements ActionListener {
     // updates GUI. returns true on success, false otherwise
     private boolean processAndAddTransaction() {
         try {
-            double amount = Double.parseDouble(amountField.getText());
-            String type = (String) typeCombo.getSelectedItem();
-            LocalDate date = parseDate(dateField.getText());
+            Transaction transaction = createAndValidateTransaction();
 
-            if (amount <= 0) {
-                JOptionPane.showMessageDialog(this, "Amount must be positive.", "Input error",
-                        JOptionPane.ERROR_MESSAGE);
-                return false;
+            if (transaction == null) {
+                return false; // validation failed in createAndValidateTransaction
             }
-
-            double finalAmount = (type.equals("Payment")) ? -amount : amount;
-
-            Payee payee = findOrCreatePayee(payeeField.getText());
-            Category category = findOrCreateCategory(categoryField.getText());
-            String comment = commentField.getText();
-
-            Transaction transaction = new Transaction(date, finalAmount, payee, category, comment);
-
+            
             if (gui.getCurrentAccount().addTransaction(transaction)) {
                 gui.updateStatus();
                 JOptionPane.showMessageDialog(this, "Transaction added successfully", "Success",
