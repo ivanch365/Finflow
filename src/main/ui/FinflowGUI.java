@@ -146,7 +146,14 @@ public class FinflowGUI extends JFrame implements ActionListener {
             if (checkAccountSelected()) {
                 new FilterDialog(this).setVisible(true);
             }
-        } else if (command.equals("SHOW_ALL")) {
+        } else {
+            handleReportCommands(command);
+        }
+    }
+
+    // EFFECTS: handles all report and display commands (SHOW_ALL, MONTHLY_REPORT, CATEGORY_REPORT)
+    private void handleReportCommands(String command) {
+        if (command.equals("SHOW_ALL")) {
             showAllTransactions();
         } else if (command.equals("MONTHLY_REPORT")) {
             showMonthlyReportDialog();
