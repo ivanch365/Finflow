@@ -27,7 +27,13 @@ public class ChartPanel extends JPanel {
         this.gui = gui;
         setPreferredSize(new Dimension(500, 500));
         setBackground(Color.WHITE);
-        setBorder(new TitledBorder("Spending distribution by Category (Pie Chart)"));
+
+        Font defaultFont = getFont();
+        Font boldFont = defaultFont.deriveFont(Font.BOLD, defaultFont.getSize());
+
+        TitledBorder titledBorder = new TitledBorder("Spending distribution by Category (Pie Chart)");
+        titledBorder.setTitleFont(boldFont);
+        setBorder(titledBorder);
     }
 
     // REQUIRES: g is not null
@@ -112,6 +118,11 @@ public class ChartPanel extends JPanel {
         int yStart = 50;
         int lineHeight = 20;
         double totalSpending = reportData.stream().mapToDouble(CategorySpend::getTotal).sum();
+
+        Graphics2D g2d = (Graphics2D) g;
+        Font originalFont = g2d.getFont();
+        Font boldFont = originalFont.deriveFont(Font.BOLD);
+        g2d.setFont(boldFont);
 
         g.setColor(Color.BLACK);
         g.drawString("Category Legend:", xStart, yStart);
