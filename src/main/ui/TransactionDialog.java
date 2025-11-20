@@ -12,6 +12,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
+// dialog window for adding new transaction to the current account
+// add X to Y 
 public class TransactionDialog extends JDialog implements ActionListener {
     private FinflowGUI gui;
     private JTextField amountField;
