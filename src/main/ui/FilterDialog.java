@@ -34,7 +34,7 @@ public class FilterDialog extends JDialog implements ActionListener {
         add(endDateField);
 
         filterButton = new JButton("Filter transactions");
-        filterButton.setActionCommand("FILTE");
+        filterButton.setActionCommand("FILTER");
         filterButton.addActionListener(this);
         add(new JLabel(""));
         add(filterButton);
@@ -61,7 +61,7 @@ public class FilterDialog extends JDialog implements ActionListener {
 
                 List<Transaction> filteredList = filterTransactions(startDate, endDate);
 
-                new FilteredTransactionPanel(gui, filteredList, startDate, endDate).setVisible(true);
+                gui.displayFilteredTransactions(filteredList, startDate, endDate);
 
                 dispose();
 
