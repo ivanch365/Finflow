@@ -43,11 +43,11 @@ Viewing the main panel on the **left side** of the application window with the t
 
 - You can generate the first required action related to the user story "adding multiple Xs to a Y" by:
 
-Adding a transaction through clicking the **"Actions"** menu item, then selecting **"Add New Transaction"**. A dialog window will open to enter transaction details.
+Adding a transaction through clicking the **"Actions"** menu item, then selecting **"Add new transaction"**. A dialog window will open to enter transaction details.
 
 - You can generate the second required action related to the user story "adding multiple Xs to a Y" by:
 
-Clicking the **"Actions"** menu item, then selecting **"Filter Transactions by Date"**. Enter the start and end dates (YYYY-MM-DD) to see a subset of transactions.
+Clicking the **"Actions"** menu item, then selecting **"Filter transactions by date"**. Enter the start and end dates (YYYY-MM-DD) to see a subset of transactions.
 
 - You can locate my visual component by:
 
@@ -55,8 +55,8 @@ Looking at the **Pie Chart** located in the **right panel** of the main window, 
 
 - You can save the state of my application by:
 
-Clicking the **"File"** menu item, then selecting **"Save State"**.
+Clicking the **"File"** menu item, then selecting **"Save state"**.
 
 - You can reload the state of my application by:
 
-Clicking the **"File"** menu item, then selecting **"Load State"**. Alternatively, a window will offer the option to load data when the application is first launched.
+Clicking the **"File"** menu item, then selecting **"LoadsState"**. Alternatively, a window will offer the option to load data when the application is first launched.
