@@ -341,8 +341,11 @@ public class FinflowGUI extends JFrame implements ActionListener {
         }
 
         String monthName = java.time.Month.of(month).name();
+
+        String titleCaseMonthName = monthName.substring(0,1) + monthName.substring(1).toLowerCase();
+
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("=== Category Spending Report for %s %d ===\n", monthName, year));
+        sb.append(String.format("=== Category Spending Report for %s %d ===\n", titleCaseMonthName, year));
         sb.append("--------------------------------------------------\n");
         sb.append(String.format("%-30s %15s\n", "Category", "Total Spent"));
         sb.append("--------------------------------------------------\n");
