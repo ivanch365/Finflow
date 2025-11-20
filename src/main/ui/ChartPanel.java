@@ -70,7 +70,7 @@ public class ChartPanel extends JPanel {
             }
 
             List<CategorySpend> report = new ArrayList<>();
-            for (Map.Entry<Category, Double> entty : categoryTotals.entrySet()) {
+            for (Map.Entry<Category, Double> entry : categoryTotals.entrySet()) {
                 if (entry.getValue() > 0) {
                     report.add(new CategorySpend(entry.getKey(), entry.getValue()));
                 }
@@ -111,7 +111,7 @@ public class ChartPanel extends JPanel {
         double totalSpending = reportData.stream().mapToDouble(CategorySpend::getTotal).sum();
 
         g.setColor(Color.BLACK);
-        g.drawString("Category Legend:". xStart, yStart);
+        g.drawString("Category Legend:", xStart, yStart);
 
         for (int i = 0; i < reportData.size(); i++) {
             CategorySpend cs = reportData.get(i);
