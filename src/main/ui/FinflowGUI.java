@@ -1,0 +1,307 @@
+package ui;
+
+import model.Account;
+import model.Finflow;
+import model.Transaction;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
+
+public class FinflowGUI extends JFrame implements ActionListener {
+    private int WIDTH = 1000;
+    private int HEIGHT = 700;
+    private String JSON_STORE = "./data/finflow.json";
+    private Finflow finflow;
+    private Account currentAccount;
+
+    private JMenu accountMenu;
+    private JMenuItem loadMenuItem;
+    private JMenuItem saveMenuItem;
+    private JMenuItem addTransactionMenuItem;
+    private JMenuItem filterTransactionMenuItem;
+    private JLabel balanceLabel;
+
+    private TransactionPanel transactionPanel;
+    private ChartPanel chartPanel;
+    private JPanel mainContentPanel;
+
+    // EFFECTS: constructs the main Finflow GUI frame
+    public FinflowGUI() {
+        super("Finflow - Personal Budgeting Program");
+        finflow = new Finflow();
+        currentAccount = null;
+
+        initializeGraphics();
+        initializeActions();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets up the main frame, menu bar, and content panels
+    private void initializeGraphics() {
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(WIDTH, HEIGHT);
+        setResizable(false);
+        setLayout(new BorderLayout());
+
+        createMenuBar();
+
+        balanceLabel = new JLabel("Status: No account selected");
+        balanceLabel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+        balanceLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+        add(balanceLabel, BorderLayout.NORTH);
+
+        mainContentPanel = new JPanel(new GridLayour(1,2));
+        transactionPanel = new TransactionPanel(this);
+        chartPanel = new ChartPanel(this);
+
+        mainContentPanel.add(transactionPanel);
+        mainContentPanel.add(chartPanel);
+        add(mainContentPanel, BorderLayout.CENTER);
+
+        centreOnScreen();
+        serVisible(true);
+
+        promptLoadData();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: creates and sets up the menu bar with file, account, and actions menus
+    private void createMenuBar() {
+        JMenuBar menuBar = new JMenuBar();
+        JMenu fileMenu = new JMenu("File");
+        accountMenu = new JMenu("Account");
+        JMenu actionMenu = new JMenu("Actions");
+
+        loadMenuItem = createMenuItem(fileMenu, "Load state", "LOAD");
+        saveMenuItem = createMenuItem(fileMenu, "Save state", "SAVE");
+        createMenuItem(accountMenu, "Select account", "SELECT_ACCOUNT");
+        createMenuItem(accountMenu, "Add new account", "ADD_ACCOUNT");
+
+        addTransactionMenuItem = createMenuItem(actionMenu, "Add new transaction", "ADD_TRANSACTION");
+        filterTransactionMenuItem = createMenuItem(actionMenu, "Filter transaction by date", "FILTER_TRANSACTIONS");
+
+        menuBar.add(fileMenu);
+        menuBar.add(accountMenu);
+        menu.add(actionMenu);
+        setJMenuBar(menuBar);
+    }
+
+    // MODIFIES: menu
+    // EFFECTS: creates a JMenuItem, adds it to the menu, sets its action command, registers this as its listener
+    private JMenuItem createMenuItem(JMenu menu, String label, String command) {
+        JMenuItem item = new JMenuItem(label);
+        item.setActionCommand(command);
+        item.addActionListener(this);
+        menu.add(item);
+        return item;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: initializes initial account and categories to ensure functional state for new users
+    private void initializeActions() {
+        finflow.addAccount(new Account("Main account"));
+        currentAccount = finflow.getAccounts().get(0);
+        finflow.addCategory(new model.Category("Groceries"));
+        finflow.addCategory(new model.Category("Rent"));
+        updateStatus();
+    }
+
+    // REQUIRES: all componenets and menu items initialized
+    // MODIFIES: finflow state
+    // EFFECTS: responds to menu item clicks based on their action command
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String command = e.getActionCommand();
+        if (command.equals("LOAD")) {
+            loadFinflow();
+        } else if (command.equals("SAVE")) {
+            saveFinflow();
+        } else if (command.equals("SELECT_ACCOUNT")) {
+            selectAccountDialog();
+        } else if (command.equals("ADD_ACCOUNT")) {
+            addAccountDialog();
+        } else if (command.equals("ADD_TRANSACTION")) {
+            if (checkAccountSelected()) {
+                new TransactionDialog(this).setVisible(true);
+            }
+        } else if (command.equals("FILTER_TRANSACTIONS")) {
+            if (checkAccountSelected()) {
+                new FilterDialog(this).setVisible(true);
+            }
+        }
+    }
+
+    // EFFECTS: returns finflow model instance
+    public Finflow getFinflow() {
+        return finflow;
+    }
+
+    // EFFECTS: returns currently selected account
+    public Account getCurrentAccount() {
+        return currentAccount;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets currently selected account
+    public void setCurrentAccount(Account account) {
+        this.currentAccount = account;
+    }
+
+    // EFFECTS: returns list of all transactions for current account or empty list if none selected
+    public List<Transaction> getCurrentTransactions() {
+        return currentAccount != null ? currentAccount.getTransactions() : java.util.Collections.emptyList();
+    }
+
+    // EFFECTS: returns TransactionPanel instance
+    public TransactionPanel getTransactionPanel() {
+        return transactionPanel;
+    }
+
+    // EFFECTS: returns ChartPanel instance
+    public ChartPanel getChartPanel() {
+        return chartPanel;
+    }
+
+    // EFFECTS: shows an error dialog if no account is selected
+    //          returns true if account is selected, false otherwise
+    private boolean checkAccountSelected() {
+        if (currentAccount == null) {
+            JOptionPane.showMessageDialog(this, 
+            "Please select an account first.",
+            "No account selected",
+            JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: updates balance label, transaction list, and chart display
+    public void updateStatus() {
+        if (currentAccount != null) {
+            balanceLabel.setText(String.format("Current Account: %s | Balance: $%.2f",
+            currentAccount.getName(), currentAccount.balance()));
+            transactionPanel.updateTransactionlist(currentAccount.getTransactions());
+            chartPanel.repaint();
+        } else {
+            balanceLabel.setText("Status: no account selected");
+            transactionPanel.updateTransactionList(java.util.Collections.emptyList());
+            chartPanel.repaint();
+        }
+    }
+
+    // MODIFIES: Account list
+    // EFFECTS: prompts user for new account name and adds it to Finflow
+    private void addAccountDialog() {
+        String name = JOptionPane.showInputDialog(this, "Enter new account name:", "Add account", JOptionPane.PLAIN_MESSAGE);
+        if (name != null && !name.trim().isEmpty()) {
+            Account existing = null;
+            for (Account a : finflow.getAccounts()) {
+                if (a.getName().equalsIgnoreCase(name.trim())) {
+                    existing = a;
+                    break;
+                }
+            }
+
+            if (existing == null) {
+                Account newAccount = new Account(name.trim());
+                finflow.addAccount(newAccount);
+                JOptionPane.showMessageDialog(this, "Account '" + name.trim() + "' added.", "Success", JOptionPane.INFORMATION_MESSAGE);
+                if (currentAccount == null) {
+                    currentAccount = newAccount;
+                }
+                updateStatus();
+            } else {
+                JOptionPane.showMessageDialog(this, "Account '" + name.trim() + "' already exists.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } 
+    }
+
+    // MODIFIES: currentAccount
+    // EFFECTS: displays dialog allowing user to select existing account
+    private void selectAccountDialog() {
+        List<Account> accounts = finflow.getAccounts();
+        if (accounts.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No accounts available. Please add one first.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        Account[] accountArray = accounts.toArray(new Account[0]);
+
+        Account selected = (Account) JOptionPane.showInputDialog(this,
+        "Select account:",
+        "Select account",
+        JOptionPane.PLAIN_MESSAGE,
+        null,
+        accountArray,
+        currentAccount != null ? currentAccount : accountArray[0]);
+
+        if (selected != null) {
+            currentAccount = selected;
+            updateStatus();
+            JOptionPane.showMessageDialog(this, "Account '" + selected.getName() + "' selected.", "Success", JOptionPane.INFORMATION_MESSAGE);
+
+        }
+    }
+
+    // MODIFES: JSON_STORE file
+    // EFFECTS: saves current Finflow state to file, displaying a success or error message;
+    private void saveFinflow() {
+        JsonWriter writer = new JsonWriter(JSON_STORE);
+        try {
+            writer.open();
+            writer.write(finflow);
+            writer.close();
+            JOptionPane.showMEssageDialog(this, "Successfully saved state to " + JSON_STORE, "Save successful", JOptionPane.INFORMATION_MESSAGE);
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Error: unable to write to file " + JSON_STORE, "Save error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // MODIFIES: Finflow state, currentAccount
+    // EFFECTS: loads Finflow state from file, displaying success or error message
+    private void loadFinflow() {
+        JsonReader reader = new JsonReader(JSON_STORE);
+        try {
+            finflow = reader.read();
+            currentAccount = finflow.getAccounts().isEmpty() ? null : finflow.getAccounts().get(0);
+            updateStatus();
+            JOptionPane.showMessageDialog(this, "Successfullt loaded state from " + JSON_STORE, "Load successful", JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Error: unable to read from file " + JSON_STORE + ". Starting with current data.", "Load error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: prompts user with Yes/No dialog to load data on startup
+    private void promptLoadData() {
+        int response = JOptionPane.showConfirmDialog(this,
+        "Would you like to load previously saved data?",
+        "Load data on startup",
+        JOptionPane.YES_NO_OPTION);
+
+        if (response == JOptionPane.YES_OPTION) {
+            loadFinflow();
+        }
+    }
+
+    // MODIFIES: this
+    // EFFETS: location of frame is set so frame is centered on desktop
+    private void centreOnScreen() {
+        Dimension scrn = Toolkit.getDefaultToolkit().getScreenSize();
+        setLocation((scrn.width - getWidth()) / 2, (scrn.height - getHeight()) / 2);
+    }
+
+    public static void main(String[] args) {
+        new FinflowGUI();
+    }
+
+}
