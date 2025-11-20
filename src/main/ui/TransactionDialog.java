@@ -125,6 +125,29 @@ public class TransactionDialog extends JDialog implements ActionListener {
         }
     }
 
+    // EFFECTS: validates all inputs, calculates final amount, finds/creates
+    //          Payee and Category, returns a new Transaction object
+    //          returns null if validation fails, for example, amount is invalid
+    private Transaction createAndValidateTransaction() throws DateTimeParseException, NumberFormatException {
+        double amount = Double.parseDouble(amountField.getText());
+        String type = (String) typeCombo.getSelectedItem();
+        LocalDate date = parseDate(dateField.getText());
+
+        if (amount <= 0) {
+            JOptionPane.showMessageDialog(this, "Amount must be positive.", "Input error",
+            JOptionPane.ERROR_MESSAGE);
+            return null;
+        }
+
+        double finalAmount = (type.equals("Payment")) ? -amount : amount;
+
+        Payee payee = findOrCreatePayee(payeeField.getText());
+        Category category = findOrCreateCategory(categoryField.getText());
+        String comment = commentField.getText();
+
+        return new Transaction(date, finalAmount, payee, category, comment);
+    }
+
     // EFFECTS: parses date string
     // if empty or invalid, returns today's date
     private LocalDate parseDate(String dateStr) throws DateTimeParseException {
