@@ -37,19 +37,19 @@ This project is of great interest to me because I believe that it is important t
 - As a user, I want the option to load the entire state of my budget data from a file when starting the application so that I can resume where I stopped at the end of previous session.
 
 ## **Instructions for End User**
-- You can view the panel that displays the Xs that have already been added to the Y by:
+- You can view the panel that displays the Transactions that have already been added to the Account by:
 
-Viewing the main panel on the **left side** of the application window with the title **"All Transactions"**, displaying all transactions for the currently selected account.
+Viewing the main panel on the **left side** of the application window with the title **"All Transactions"**, displaying all transactions for the **currently selected account**.
 
-- You can generate the first required action related to the user story "adding multiple Xs to a Y" by:
+- You can **add a new transaction to the account** by:
 
-Adding a transaction through clicking the **"Actions"** menu item, then selecting **"Add new transaction"**. A dialog window will open to enter transaction details.
+Clicking the **"Actions"** menu item, then selecting **"Add new transaction"**. A dialog window will open to enter transaction details.
 
-- You can generate the second required action related to the user story "adding multiple Xs to a Y" by:
+- You can filter transactions and diplay transactions within the specific time period by:
 
 Clicking the **"Actions"** menu item, then selecting **"Filter transactions by date"**. Enter the start and end dates (YYYY-MM-DD) to see a subset of transactions.
 
-- You can locate my visual component by:
+- You can view visual pie chart by:
 
 Looking at the **Pie Chart** located in the **right panel** of the main window, titled **"Spending Distribution by Category"**. It updates automatically when transactions are added or loaded, showing the proportion of your expenses by category.
 
@@ -59,7 +59,7 @@ Clicking the **"File"** menu item, then selecting **"Save state"**.
 
 - You can reload the state of my application by:
 
-Clicking the **"File"** menu item, then selecting **"LoadsState"**. Alternatively, a window will offer the option to load data when the application is first launched.
+Clicking the **"File"** menu item, then selecting **"Load state"**. Alternatively, a window will offer the option to load data when the application is first launched.
 
 - You can see the **Monthly Spending Report** by clicking **"Actions"** in the menu bar, and then selecting **Monthly Spending Report**. A new window will appear. You can see how much you spent each month.
 
