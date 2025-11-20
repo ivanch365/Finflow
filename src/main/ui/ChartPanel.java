@@ -13,6 +13,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+// panel responsible for displaying pie chart visual
+// represents spending proportions by category for account
+
 public class ChartPanel extends JPanel {
     private FinflowGUI gui;
     private int PIE_DIAMETER = 300;
