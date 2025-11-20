@@ -2,6 +2,7 @@ package ui;
 
 import model.Account;
 import model.Finflow;
+import model.ReportByMonth;
 import model.Transaction;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -91,6 +92,8 @@ public class FinflowGUI extends JFrame implements ActionListener {
         filterTransactionMenuItem = createMenuItem(actionMenu, "Filter transactions by date", "FILTER_TRANSACTIONS");
 
         createMenuItem(actionMenu, "Show all transactions", "SHOW_ALL");
+        createMenuItem(actionMenu, "Monthly Spending Report", "MONTHLY_REPORT");
+        createMenuItem(actionMenu, "Category Spending Report", "CATEGORY_REPORT");
 
         menuBar.add(fileMenu);
         menuBar.add(accountMenu);
@@ -142,6 +145,10 @@ public class FinflowGUI extends JFrame implements ActionListener {
             }
         } else if (command.equals("SHOW_ALL")) {
             showAllTransactions();
+        } else if (command.equals("MONTHLY_REPORT")) {
+            showMonthlyReportDialog();
+        } else if (command.equals("CATEGORY_REPORT")) {
+            showCategoryReportDialog();
         }
     }
 
@@ -211,6 +218,107 @@ public class FinflowGUI extends JFrame implements ActionListener {
         if (currentAccount != null) {
             updateStatus();
         }
+    }
+
+    // EFFECTS: generates monthly spending report, formats it as string, displays it in dialog
+    private void showMonthlyReportDialog() {
+        if (!checkAccountSelected()) {
+            return;
+        }
+
+        ReportByMonth report = new ReportByMonth();
+        report.generateReport(currentAccount);
+
+        if (report.getMonthSpends().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No spending transactions found for a monthly report.", "Report unavailable", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== Monthly Spending Report for ").append(currentAccount.getName()).append(" ===\n");
+        sb.append("--------------------------------------------------\n");
+
+        sb.append(String.format("%-10s %-10s %15s\n", "Year", "Month", "Total Spent"));
+        sb.append("--------------------------------------------------\n");
+
+        for (model.MonthSpend ms : report.getMonthSpends()) {
+            if (ms.getTotal() < 0) {
+               int monthNumber = ms.getMonth();
+
+               String monthName = java.time.Month.of(monthNumber).toString();
+
+               String formattedMonth = String.format("%s (%d)",
+               monthName.substring(0,1) + monthName.substring(1).toLowerCase(),
+               monthNumber);
+
+               sb.append(String.format("%-10d %-20s $%14.2f\n",
+               ms.getYear(),
+               formattedMonth,
+               -ms.getTotal()));
+            }
+        }
+
+        new ReportDialog(this, "Monthly Spending Report", sb.toString()).setVisible(true);
+    }
+
+    // EFFECTS: prompts for month/year, generates category report for that period, formats and displays it
+    private void showCategoryReportDialog() {
+        if (!checkAccountSelected()) {
+            return;
+        }
+
+        String monthStr = JOptionPane.showInputDialog(this, "Enter month (1-12):");
+        if (monthStr == null) {
+            return;
+        }
+        String yearStr = JOptionPane.showInputDialog(this, "Enter year (ex: 2025):");
+        if (yearStr == null) {
+            return;
+        }
+
+        try {
+            int month = Integer.parseInt(monthStr);
+            int year = Integer.parseInt(yearStr);
+
+            if (month < 1 || month > 12) {
+                JOptionPane.showMessageDialog(this, "Month must be between 1 and 12.", "Input error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            model.ReportByCategory report = new model.ReportByCategory();
+            report.generateReport(currentAccount, month, year);
+
+            displayCategoryReportResults(report, month, year);
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Invalid month or year input.", "Input error", JOptionPane.ERROR_MESSAGE);
+
+        }
+    }
+
+    // EFFECTS: formats and displays category report results in dialog
+    private void displayCategoryReportResults(model.ReportByCategory report, int month, int year) {
+        if (report.getCategorySpends().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No spending data available for that period.", "Report unavailable", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        String monthName = java.time.Month.of(month).name();
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("=== Category Spending Report for %s %d ===\n", monthName, year));
+        sb.append("--------------------------------------------------\n");
+        sb.append(String.format("%-30s %15s\n", "Category", "Total Spent"));
+        sb.append("--------------------------------------------------\n");
+
+        for (model.CategorySpend cs : report.getCategorySpends()) {
+            if (cs.getTotal() < 0) {
+                sb.append(String.format("%-30s $%14.2f\n",
+                cs.getCategory().getName(),
+                -cs.getTotal()));
+            }
+        }
+
+        new ReportDialog(this, "Category Spending Report", sb.toString()).setVisible(true);
     }
 
 
