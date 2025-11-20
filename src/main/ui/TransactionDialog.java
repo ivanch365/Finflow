@@ -92,7 +92,7 @@ public class TransactionDialog extends JDialog implements ActionListener {
             if (transaction == null) {
                 return false; // validation failed in createAndValidateTransaction
             }
-            
+
             if (gui.getCurrentAccount().addTransaction(transaction)) {
                 gui.updateStatus();
                 JOptionPane.showMessageDialog(this, "Transaction added successfully", "Success",
@@ -114,8 +114,8 @@ public class TransactionDialog extends JDialog implements ActionListener {
     }
 
     // EFFECTS: validates all inputs, calculates final amount, finds/creates
-    //          Payee and Category, returns a new Transaction object
-    //          returns null if validation fails, for example, amount is invalid
+    // Payee and Category, returns a new Transaction object
+    // returns null if validation fails, for example, amount is invalid
     private Transaction createAndValidateTransaction() throws DateTimeParseException, NumberFormatException {
         double amount = Double.parseDouble(amountField.getText());
         String type = (String) typeCombo.getSelectedItem();
@@ -123,7 +123,7 @@ public class TransactionDialog extends JDialog implements ActionListener {
 
         if (amount <= 0) {
             JOptionPane.showMessageDialog(this, "Amount must be positive.", "Input error",
-            JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.ERROR_MESSAGE);
             return null;
         }
 

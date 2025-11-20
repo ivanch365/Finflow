@@ -19,9 +19,9 @@ import java.util.List;
 // main graphical UI for Finflow application
 // manages application state Finflow model and displays panels
 public class FinflowGUI extends JFrame implements ActionListener {
-    private int WIDTH = 1400;
-    private int HEIGHT = 800;
-    private String JSON_STORE = "./data/finflow.json";
+    private int width = 1400;
+    private int height = 800;
+    private String jsonStore = "./data/finflow.json";
     private Finflow finflow;
     private Account currentAccount;
 
@@ -50,7 +50,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
     // EFFECTS: sets up the main frame, menu bar, and content panels
     private void initializeGraphics() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(WIDTH, HEIGHT);
+        setSize(width, height);
         setResizable(false);
         setLayout(new BorderLayout());
 
@@ -405,19 +405,19 @@ public class FinflowGUI extends JFrame implements ActionListener {
         }
     }
 
-    // MODIFES: JSON_STORE file
+    // MODIFES: jsonStore file
     // EFFECTS: saves current Finflow state to file, displaying a success or error
     // message;
     private void saveFinflow() {
-        JsonWriter writer = new JsonWriter(JSON_STORE);
+        JsonWriter writer = new JsonWriter(jsonStore);
         try {
             writer.open();
             writer.write(finflow);
             writer.close();
-            JOptionPane.showMessageDialog(this, "Successfully saved state to " + JSON_STORE, "Save successful",
+            JOptionPane.showMessageDialog(this, "Successfully saved state to " + jsonStore, "Save successful",
                     JOptionPane.INFORMATION_MESSAGE);
         } catch (FileNotFoundException e) {
-            JOptionPane.showMessageDialog(this, "Error: unable to write to file " + JSON_STORE, "Save error",
+            JOptionPane.showMessageDialog(this, "Error: unable to write to file " + jsonStore, "Save error",
                     JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -425,16 +425,16 @@ public class FinflowGUI extends JFrame implements ActionListener {
     // MODIFIES: Finflow state, currentAccount
     // EFFECTS: loads Finflow state from file, displaying success or error message
     private void loadFinflow() {
-        JsonReader reader = new JsonReader(JSON_STORE);
+        JsonReader reader = new JsonReader(jsonStore);
         try {
             finflow = reader.read();
             currentAccount = finflow.getAccounts().isEmpty() ? null : finflow.getAccounts().get(0);
             updateStatus();
-            JOptionPane.showMessageDialog(this, "Successfullt loaded state from " + JSON_STORE, "Load successful",
+            JOptionPane.showMessageDialog(this, "Successfullt loaded state from " + jsonStore, "Load successful",
                     JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this,
-                    "Error: unable to read from file " + JSON_STORE + ". Starting with current data.", "Load error",
+                    "Error: unable to read from file " + jsonStore + ". Starting with current data.", "Load error",
                     JOptionPane.ERROR_MESSAGE);
         }
     }
