@@ -1,23 +1,54 @@
 {
-    "payees": [{"name": "ubc"}],
-    "accounts": [{
-        "name": "test",
-        "transactions": [
-            {
-                "date": "2025-10-26",
-                "payeeName": "ubc",
-                "amount": 100,
-                "comment": "test",
-                "categoryName": "test"
-            },
-            {
-                "date": "2025-10-26",
-                "payeeName": "ubc",
-                "amount": -100,
-                "comment": "test",
-                "categoryName": "test"
-            }
-        ]
-    }],
-    "categories": [{"name": "test"}]
+    "payees": [
+        {"name": "Google"},
+        {"name": "BP"},
+        {"name": "SaveOnFoods"},
+        {"name": "Someone"}
+    ],
+    "accounts": [
+        {
+            "name": "Main account",
+            "transactions": [
+                {
+                    "date": "2025-11-20",
+                    "payeeName": "Google",
+                    "amount": 10000,
+                    "comment": "salary",
+                    "categoryName": "Salary"
+                },
+                {
+                    "date": "2025-11-20",
+                    "payeeName": "BP",
+                    "amount": -100,
+                    "comment": "",
+                    "categoryName": "Gas"
+                },
+                {
+                    "date": "2025-11-20",
+                    "payeeName": "SaveOnFoods",
+                    "amount": -400,
+                    "comment": "",
+                    "categoryName": "Groceries"
+                },
+                {
+                    "date": "2025-11-20",
+                    "payeeName": "Someone",
+                    "amount": -500,
+                    "comment": "",
+                    "categoryName": "Miscellaneous"
+                }
+            ]
+        },
+        {
+            "name": "Test",
+            "transactions": []
+        }
+    ],
+    "categories": [
+        {"name": "Groceries"},
+        {"name": "Rent"},
+        {"name": "Salary"},
+        {"name": "Gas"},
+        {"name": "Miscellaneous"}
+    ]
 }
