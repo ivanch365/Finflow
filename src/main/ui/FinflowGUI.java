@@ -53,10 +53,12 @@ public class FinflowGUI extends JFrame implements ActionListener {
     // MODIFIES: this
     // EFFECTS: sets up the main frame, menu bar, and content panels
     private void initializeGraphics() {
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setSize(width, height);
         setResizable(false);
         setLayout(new BorderLayout());
+
+        addWindowListener(new WindowCloser());
 
         createMenuBar();
 
@@ -77,6 +79,34 @@ public class FinflowGUI extends JFrame implements ActionListener {
         setVisible(true);
 
         promptLoadData();
+    }
+
+    // EFFECTS: handles window closing event to prompt user to save before exiting
+    @ExcludeFromJacocoGeneratedReport
+    private class WindowCloser extends java.awt.event.WindowAdapter {
+        @Override
+        public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+            confirmExitAndSave();
+        }
+    }
+
+    // MODIFIES: jsonStore file if user chooses to save
+    // EFFECTS: displays confirmation window asking user if they want to save
+    // current state before exiting app
+    private void confirmExitAndSave() {
+        int response = JOptionPane.showConfirmDialog(this,
+                "Do you want to save the current state of Finflow app before exiting?",
+                "Confirm Exit",
+                JOptionPane.YES_NO_CANCEL_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+
+        if (response == JOptionPane.YES_OPTION) {
+            saveFinflow();
+            System.exit(0);
+        } else if (response == JOptionPane.NO_OPTION) {
+            System.exit(0);
+        }
+
     }
 
     // MODIFIES: this
@@ -346,7 +376,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
 
         String monthName = java.time.Month.of(month).name();
 
-        String titleCaseMonthName = monthName.substring(0,1) + monthName.substring(1).toLowerCase();
+        String titleCaseMonthName = monthName.substring(0, 1) + monthName.substring(1).toLowerCase();
 
         StringBuilder sb = new StringBuilder();
         sb.append(String.format("=== Category Spending Report for %s %d ===\n", titleCaseMonthName, year));
