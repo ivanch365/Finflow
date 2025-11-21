@@ -3,7 +3,8 @@
         {"name": "Employer"},
         {"name": "SaveOnFoods"},
         {"name": "Landlord"},
-        {"name": ""}
+        {"name": ""},
+        {"name": "test"}
     ],
     "accounts": [
         {
@@ -47,8 +48,23 @@
                     "amount": -1000,
                     "comment": "",
                     "categoryName": "Electronics"
+                },
+                {
+                    "date": "2025-11-20",
+                    "payeeName": "test",
+                    "amount": -100,
+                    "comment": "",
+                    "categoryName": "Groceries"
                 }
             ]
+        },
+        {
+            "name": "Main account",
+            "transactions": []
+        },
+        {
+            "name": "Main account",
+            "transactions": []
         }
     ],
     "categories": [
@@ -56,6 +72,10 @@
         {"name": "Rent"},
         {"name": "Salary"},
         {"name": "Entertainment"},
-        {"name": "Electronics"}
+        {"name": "Electronics"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
+        {"name": "Groceries"},
+        {"name": "Rent"}
     ]
 }
