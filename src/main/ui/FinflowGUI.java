@@ -6,6 +6,8 @@ import model.ReportByMonth;
 import model.Transaction;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+import model.Event;
+import model.EventLog;
 
 import javax.swing.*;
 
@@ -102,11 +104,29 @@ public class FinflowGUI extends JFrame implements ActionListener {
 
         if (response == JOptionPane.YES_OPTION) {
             saveFinflow();
+            printLog();
             System.exit(0);
         } else if (response == JOptionPane.NO_OPTION) {
+            printLog();
             System.exit(0);
         }
 
+    }
+
+    // EFFECTS: prints all logged events to the console
+    private void printLog() {
+        System.out.println("\n--- Finflow Event Log ---");
+        EventLog el = EventLog.getInstance();
+        if (!el.iterator().hasNext()) {
+            System.out.println("No events were logged.");
+            return;
+        }
+
+        for (Event event : el) {
+            System.out.println(event.toString());
+            System.out.println("---");
+        }
+        System.out.println("--- End of Log ---");
     }
 
     // MODIFIES: this

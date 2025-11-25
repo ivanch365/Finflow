@@ -4,7 +4,8 @@
         {"name": "SaveOnFoods"},
         {"name": "Landlord"},
         {"name": ""},
-        {"name": "test"}
+        {"name": "test"},
+        {"name": "Someone"}
     ],
     "accounts": [
         {
@@ -55,8 +56,42 @@
                     "amount": -100,
                     "comment": "",
                     "categoryName": "Groceries"
+                },
+                {
+                    "date": "2025-11-25",
+                    "payeeName": "Someone",
+                    "amount": -100,
+                    "comment": "",
+                    "categoryName": "Groceries"
+                },
+                {
+                    "date": "2025-11-25",
+                    "payeeName": "Someone",
+                    "amount": -100,
+                    "comment": "",
+                    "categoryName": "Groceries"
                 }
             ]
+        },
+        {
+            "name": "Main account",
+            "transactions": []
+        },
+        {
+            "name": "Main account",
+            "transactions": []
+        },
+        {
+            "name": "Main account",
+            "transactions": []
+        },
+        {
+            "name": "Main account",
+            "transactions": []
+        },
+        {
+            "name": "Main account",
+            "transactions": []
         },
         {
             "name": "Main account",
@@ -77,6 +112,17 @@
         {"name": "Salary"},
         {"name": "Entertainment"},
         {"name": "Electronics"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
+        {"name": "Gas"},
         {"name": "Groceries"},
         {"name": "Rent"},
         {"name": "Groceries"},

@@ -16,6 +16,7 @@ public class Account implements Writable {
     public Account(String name) {
         this.name = name;
         this.transactions = new ArrayList<>();
+        EventLog.getInstance().logEvent(new Event("Created Account: " + name));
     }
 
     // EFFECTS: Return the name of this account
@@ -35,8 +36,12 @@ public class Account implements Writable {
 
         if (newBalance >= 0.0) {
             transactions.add(transaction);
+            String type = (transaction.getAmount() < 0) ? "Expense" : "Deposit";
+            EventLog.getInstance().logEvent(new Event(type + " added to Account: " + name + " - Comment: " + transaction.getComment()));
+
             return true;
         } else {
+            EventLog.getInstance().logEvent(new Event("Transaction to Account: " + name + " rejected: Insufficient funds."));
             return false;
         }
     }
@@ -47,7 +52,10 @@ public class Account implements Writable {
     // list, it it exists.
     // Removes using the transaction class's equals() method.
     public void deleteTransaction(Transaction transaction) {
-        transactions.remove(transaction);
+        boolean removed = transactions.remove(transaction);
+        if (removed) {
+            EventLog.getInstance().logEvent(new Event("Transaction removed from Account: " + name + " - Comment: " + transaction.getComment()));
+        }
     }
 
     // EFFECTS: calculates and returns the total sum of the amounts of all

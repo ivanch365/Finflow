@@ -1,6 +1,8 @@
 package ui;
 
 import model.*;
+import model.Event;
+import model.EventLog;
 
 import java.time.LocalDate;
 import java.util.Scanner;
@@ -68,6 +70,7 @@ public class Main {
                 return true;
             case "q":
                 System.out.println("Thank you for using Finflow! See you soon.");
+                printLog();
                 return false;
         }
 
@@ -78,6 +81,21 @@ public class Main {
         handleGroupCommands(command);
 
         return true;
+    }
+
+    // EFFECTS: prints all logged events to console
+    private void printLog() {
+        System.out.println("\n--- Event Log ---");
+        EventLog el = EventLog.getInstance();
+        if (!el.iterator().hasNext()) {
+            System.out.println("No events were logged.");
+        }
+
+        for (Event event : el) {
+            System.out.println(event.toString());
+            System.out.println("---");
+        }
+        System.out.println("--- End of Log ---");
     }
 
     // EFFECTS: handles account, payee, category, transaction commands

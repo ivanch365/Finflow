@@ -18,6 +18,7 @@ public class Finflow implements Writable {
         this.accounts = new ArrayList<>();
         this.payees = new ArrayList<>();
         this.categories = new ArrayList<>();
+        EventLog.getInstance().logEvent(new Event("Finflow application initialization/loaded."));
 
     }
 
@@ -33,6 +34,7 @@ public class Finflow implements Writable {
     // EFFECTS: adds a payee to the list
     public void addPayee(Payee payee) {
         this.payees.add(payee);
+        EventLog.getInstance().logEvent(new Event("Payee added: " + payee.getName()));
     }
 
     // REQUIRES: category is not null
@@ -40,6 +42,7 @@ public class Finflow implements Writable {
     // EFFECTS: adds a category to the list
     public void addCategory(Category category) {
         this.categories.add(category);
+        EventLog.getInstance().logEvent(new Event("Category added: " + category.getName()));
     }
 
     // EFFECTS: returns list of accounts
