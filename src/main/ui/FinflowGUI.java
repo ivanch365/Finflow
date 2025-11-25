@@ -55,7 +55,7 @@ public class FinflowGUI extends JFrame implements ActionListener {
     private void initializeGraphics() {
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setSize(width, height);
-        setResizable(false);
+        setResizable(true);
         setLayout(new BorderLayout());
 
         addWindowListener(new WindowCloser());

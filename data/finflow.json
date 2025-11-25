@@ -65,6 +65,10 @@
         {
             "name": "Main account",
             "transactions": []
+        },
+        {
+            "name": "Main account",
+            "transactions": []
         }
     ],
     "categories": [
@@ -73,6 +77,8 @@
         {"name": "Salary"},
         {"name": "Entertainment"},
         {"name": "Electronics"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
         {"name": "Groceries"},
         {"name": "Rent"},
         {"name": "Groceries"},
