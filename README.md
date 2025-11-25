@@ -66,131 +66,131 @@ Clicking the **"File"** menu item, then selecting **"Load state"**. Apart from t
 - You can see the **Category Spending Report** by clicking **"Actions"** in the menu bar, and then selecting **Category Spending Report**. A window will appear asking for the number of month (1-12). After that, a new window will appear asking for a year. After both of that, the report will be shown. You can see how much was spent in each category. 
 
 ## **"Phase 4: Task 2"**
---- Finflow Event Log ---
+"--- Finflow Event Log ---
 Tue Nov 25 13:11:57 PST 2025
 Finflow application initialization/loaded.
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Finflow application initialization/loaded.
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Salary
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Entertainment
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Electronics
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Gas
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Payee added: Employer
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Payee added: SaveOnFoods
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Payee added: Landlord
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Payee added: 
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Payee added: test
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Payee added: Someone
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Test
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:58 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:59 PST 2025
 Created Account: Main account
----
+"---"
 Tue Nov 25 13:11:59 PST 2025
 Category added: Groceries
----
+"---"
 Tue Nov 25 13:11:59 PST 2025
 Category added: Rent
----
+"---"
 Tue Nov 25 13:12:14 PST 2025
 Expense added to Account: Test - Comment: Gas for car
----
+"---"
 Tue Nov 25 13:12:38 PST 2025
 Transaction removed from Account: Test - Comment: Gas for car
----
+"---"
 --- End of Log ---
