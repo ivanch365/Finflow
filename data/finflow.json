@@ -104,6 +104,10 @@
         {
             "name": "Main account",
             "transactions": []
+        },
+        {
+            "name": "Main account",
+            "transactions": []
         }
     ],
     "categories": [
@@ -123,6 +127,8 @@
         {"name": "Groceries"},
         {"name": "Rent"},
         {"name": "Gas"},
+        {"name": "Groceries"},
+        {"name": "Rent"},
         {"name": "Groceries"},
         {"name": "Rent"},
         {"name": "Groceries"},
