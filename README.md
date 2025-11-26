@@ -196,7 +196,7 @@ Transaction removed from Account: Test - Comment: Gas for car
 ---
 --- End of Log ---
 
-## **"Phase 4: Task 3**
+## **"Phase 4: Task 3"**
 The current design of the application is good, however it has tight coupling. Specifically, **TransactionDialog** calls the methods *gui.getFinflow().getPayees()* and *gui.getFinflow().getCategories()* to find and add new Payee or Category objects. This does not fully align with the **Single Responsibility Principle**, which explains that class should be based around one concept. In our case, the TransactionDialog handles user input, dialog display, and a list of Payees and Categories. 
 
 If I had more time to refactor, I would add a new class with the name like **finflowManager**. The purpose of this class would be to manage creation, lookup, and deletion of Accounts, Payees, and Categories. The TransactionDialog would ask FinflowManager to do the task. So, for example, *gui.getFinflow().getPayees()* would be *finflowManager.findOrCreatePayee(name)*. Such change will allow to decouple UI, making dialog simpler and application easier to maintain overall. 
