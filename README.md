@@ -65,7 +65,7 @@ Clicking the **"File"** menu item, then selecting **"Load state"**. Apart from t
 
 - You can see the **Category Spending Report** by clicking **"Actions"** in the menu bar, and then selecting **Category Spending Report**. A window will appear asking for the number of month (1-12). After that, a new window will appear asking for a year. After both of that, the report will be shown. You can see how much was spent in each category. 
 
-**Additional Information**
+***Additional Information***
 ## **"Phase 4: Task 2"**
 --- Finflow Event Log ---
 
